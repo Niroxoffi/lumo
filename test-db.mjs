@@ -49,6 +49,32 @@ try {
     [{ username: "Alpha2" }, { username: "Beta2" }],
   );
   console.log("OK - profiles, trigger, validation and RLS");
+  await db.exec("reset role");
+  await db.exec(await readFile("./supabase/social.sql", "utf8"));
+  await db.exec("set role authenticated");
+  async function act(id, op, arg = "", extra = "") {
+    await db.query("select set_config('request.jwt.claim.sub',$1,false)", [id]);
+    return (await db.query("select social($1,$2,$3) data", [op, arg, extra]))
+      .rows[0].data;
+  }
+  await act(a, "save", "Cat", "1");
+  await act(b, "save", "Dog", "2");
+  await assert.rejects(act(b, "save", "cat", "2"));
+  await act(a, "invite", b);
+  assert.equal((await act(b, "accept", a)).people[0].link, "friend");
+  const code = (await act(a, "create")).room.code;
+  await assert.rejects(act(b, "watch", code));
+  await act(b, "join", code);
+  await act(a, "start", code);
+  assert.equal((await act(b, "roll", code)).room.rolls.length, 0);
+  for (let i = 0; i < 6; i++) await act(i % 2 ? b : a, "roll", code);
+  const end = await act(a, "watch", code);
+  assert(
+    end.room.done &&
+      end.people.every((p) => p.played === 1) &&
+      end.people.some((p) => p.wins === 1),
+  );
+  console.log("OK - social + dice");
 } finally {
   await db.close();
 }

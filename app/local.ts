@@ -128,3 +128,40 @@ export async function enter(
   });
   return "";
 }
+let ready: Promise<unknown> | undefined;
+export async function socialLocal(op: string, arg: string, extra: string) {
+  const db = await database();
+  const token = (await cookies()).get(sessionName)?.value;
+  if (!token) throw Error("login");
+  await (ready ??= readFile(
+    path.join(process.cwd(), "supabase/social.sql"),
+    "utf8",
+  ).then((sql) => db.exec(sql)));
+  return db.transaction(async (tx) => {
+    const { rows } = await tx.query<{ owner: string }>(
+      "select owner from auth.sessions where token=$1 and expires>now()",
+      [tokenHash(token)],
+    );
+    if (!rows.length) throw Error("login");
+    await tx.query("select set_config('request.jwt.claim.sub',$1,true)", [
+      rows[0].owner,
+    ]);
+    // Keep browser test accounts out of ordinary local searches and leaderboards.
+    const fixtures = await tx.query<{ id: string }>(
+      "select id from auth.users where email ~ '^test[0-9a-f]{8}@example[.]test$'",
+    );
+    const tests = new Set(fixtures.rows.map((r) => r.id));
+    await tx.exec("set local role authenticated");
+    const result = (
+      await tx.query<{
+        data: { people: { id: string }[]; room: { players: string[] } | null };
+      }>("select public.social($1,$2,$3) as data", [op, arg, extra])
+    ).rows[0].data;
+    result.people = result.people.filter(
+      (p) =>
+        tests.has(p.id) === tests.has(rows[0].owner) ||
+        result.room?.players.includes(p.id),
+    );
+    return result;
+  });
+}

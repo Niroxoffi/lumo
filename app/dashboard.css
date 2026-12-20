@@ -1,0 +1,348 @@
+.hub {
+  min-height: 100svh;
+  padding: max(24px, env(safe-area-inset-top)) 18px
+    calc(124px + env(safe-area-inset-bottom));
+  background:
+    radial-gradient(ellipse at 2% 5%, #46bafa, transparent 55%),
+    radial-gradient(ellipse at bottom right, #a250fa, transparent 58%),
+    linear-gradient(145deg, #2560e1, #4627d6);
+  background-attachment: fixed;
+}
+.shell {
+  max-width: 530px;
+  margin: auto;
+}
+.hub .row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.hub h1 {
+  flex: 1;
+  margin: 0;
+  text-align: left;
+  font-size: clamp(23px, 6vw, 30px);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 6px #18429f88;
+}
+.hub header {
+  margin-bottom: 20px;
+}
+.hub h2 {
+  font-size: 23px;
+  font-weight: 950;
+  letter-spacing: -0.7px;
+  overflow-wrap: anywhere;
+}
+.hub button {
+  font-weight: 900;
+  min-height: 44px;
+}
+.hub button:disabled {
+  cursor: default;
+  transform: none;
+}
+.hub .primary:disabled {
+  opacity: 0.6;
+}
+.hub .round,
+.strip,
+.hub nav,
+.person button {
+  background: #2421825c;
+  border: 1px solid #fff6;
+  box-shadow:
+    inset 0 2px #ffffff18,
+    0 8px 22px #19186821;
+}
+.round,
+.person button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  border-radius: 50%;
+}
+.dot {
+  position: absolute;
+  background: #cf1648;
+  border-radius: 20px;
+  padding: 0 6px;
+  right: -4px;
+  top: -4px;
+}
+.hub .feature {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 24px 21px;
+  border-radius: 30px;
+  background:
+    radial-gradient(ellipse at 82% 25%, #47f8de, #00afa9 40%, transparent 73%),
+    linear-gradient(120deg, #07344c, #056e70);
+  box-shadow:
+    inset 0 0 0 2px #ffffff57,
+    0 14px 28px #15269644;
+  min-height: 181px;
+}
+.feature small {
+  font-weight: 1000;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+.feature h2 {
+  font-size: 39px;
+  line-height: 1.15;
+  letter-spacing: -2px;
+  margin: 6px 0 20px;
+}
+.feature strong {
+  display: inline-block;
+  background: white;
+  color: #0c4862;
+  border-radius: 30px;
+  padding: 10px 15px;
+  font-size: 14px;
+}
+.pool-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  box-shadow:
+    inset -12px -18px 22px #190e434d,
+    inset 2px 2px 5px #fff9,
+    0 14px 14px #00253e85;
+  color: white;
+  font-size: 26px;
+  font-weight: 1000;
+}
+.eight {
+  width: 32%;
+  max-width: 140px;
+  right: 4%;
+  bottom: 16%;
+  rotate: 21deg;
+  background:
+    radial-gradient(ellipse at 35% 12%, #fff9, transparent 20%),
+    radial-gradient(
+      circle at 38% 30%,
+      #494e72,
+      #070923 55%,
+      #010520 68%,
+      #706bfc
+    );
+  animation: float 5s ease-in-out infinite alternate;
+}
+.eight b {
+  display: grid;
+  place-items: center;
+  background: white;
+  border-radius: 50%;
+  width: 48%;
+  aspect-ratio: 1;
+  color: #0d1033;
+  font-size: clamp(30px, 9vw, 42px);
+  line-height: 1;
+  font-weight: 1000;
+}
+.red {
+  right: 25%;
+  bottom: 5%;
+  width: 19%;
+  background: radial-gradient(at 25% 14%, #fff, #ff4658 25%, #cf043d);
+}
+.yellow {
+  right: -2%;
+  top: 5%;
+  width: 18%;
+  background: radial-gradient(at 25% 14%, #fff, #ffda56 20%, #ff7d00);
+}
+.cue {
+  position: absolute;
+  top: 17%;
+  right: 14%;
+  width: 39%;
+  height: 10px;
+  background: linear-gradient(#ffe6b4, #e69d61);
+  border-left: 9px solid white;
+  rotate: -31deg;
+  box-shadow: 0 8px 10px #01354799;
+}
+.heading {
+  justify-content: space-between;
+  margin: 16px 2px 9px;
+}
+.heading button {
+  font-size: 14px;
+}
+.tiles,
+.scores {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.tiles button {
+  height: 136px;
+  position: relative;
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  border-radius: 25px;
+  padding: 8px;
+  font-size: 18px;
+  border: 1px solid #fff7;
+  box-shadow:
+    inset 0 3px #ffffff24,
+    0 9px 16px #21156c3d;
+  background: linear-gradient(155deg, #ff9ca6, #cd2965 84%);
+  text-shadow: 0 2px 5px #28105099;
+}
+.tiles button:nth-child(2) {
+  background: linear-gradient(155deg, #5bdece, #007672 87%);
+}
+.tiles button:nth-child(3) {
+  background: linear-gradient(155deg, #ffca67, #b54b1a 87%);
+}
+.tiles button:nth-child(4) {
+  background: linear-gradient(155deg, #60c7ff, #2845d7 87%);
+}
+.tiles svg {
+  filter: drop-shadow(0 6px 4px #25175840);
+}
+.tiles small {
+  position: absolute;
+  right: 9px;
+  top: 9px;
+  background: #1a1458b8;
+  border-radius: 30px;
+  padding: 3px 9px;
+  font-size: 11px;
+}
+.tiles svg + b + svg {
+  position: absolute;
+  right: 13px;
+  bottom: 13px;
+}
+.hub .strip {
+  width: 100%;
+  margin-top: 19px;
+  padding: 15px 19px;
+  border-radius: 22px;
+  min-height: 58px;
+}
+.strip svg:last-child {
+  margin-left: auto;
+}
+.hub nav {
+  display: flex;
+  position: fixed;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50%;
+  width: min(530px, calc(100% - 32px));
+  border-radius: 44px;
+  padding: 7px;
+  backdrop-filter: blur(24px);
+  background: #20196da8;
+  z-index: 4;
+}
+.hub nav button {
+  border-radius: 40px;
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  padding: 8px 0;
+  font-size: 12px;
+  gap: 3px;
+}
+.hub nav [aria-current] {
+  background: white;
+  color: #283499;
+  box-shadow: 0 4px 14px #180f7033;
+}
+.center {
+  text-align: center;
+}
+.center svg {
+  margin: auto;
+}
+.hub .glass {
+  background: linear-gradient(140deg, #ffffff26, #ffffff08), #19186a80;
+}
+.hub .primary {
+  margin: 19px 0 13px;
+}
+.hub .primary svg {
+  margin: 0;
+}
+.avatars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 20px 0;
+}
+.avatars button {
+  padding: 3px;
+  border-radius: 50%;
+  justify-self: center;
+}
+.avatars svg {
+  width: min(13vw, 56px);
+  height: auto;
+}
+.avatars [aria-pressed="true"] {
+  outline: 3px solid white;
+  background: #fff3;
+}
+.portrait {
+  animation: float 3s ease-in-out infinite alternate;
+}
+.scores div {
+  border-radius: 18px;
+  background: #18136663;
+  padding: 12px 4px;
+}
+.scores b {
+  display: block;
+  font-size: 29px;
+  font-weight: 1000;
+}
+.person {
+  padding: 12px 0;
+  border-bottom: 1px solid #fff3;
+}
+.person b {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.person small {
+  display: block;
+}
+.hub p {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 850px) {
+  .hub {
+    padding-top: 38px;
+  }
+  .tiles button {
+    height: 148px;
+  }
+  .feature {
+    min-height: 209px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hub * {
+    animation: none !important;
+  }
+}

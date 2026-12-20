@@ -88,3 +88,24 @@ export async function authenticate(form: FormData) {
   revalidatePath("/");
   return "";
 }
+export async function social(op: string, arg = "", extra = "") {
+  if (
+    !z
+      .tuple([z.string().max(12), z.string().max(36), z.string().max(300)])
+      .safeParse([op, arg, extra]).success
+  )
+    return null;
+  try {
+    if (local)
+      return await (await import("./local")).socialLocal(op, arg, extra);
+    const db = await client();
+    if (!db) return null;
+    const { data, error } = await db.rpc("social", { op, arg, extra });
+    if (error) throw error;
+    return data;
+  } catch (e) {
+    if (process.env.NODE_ENV === "development")
+      console.warn("social", (e as Error).message);
+    return null;
+  }
+}
