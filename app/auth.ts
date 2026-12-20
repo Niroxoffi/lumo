@@ -4,13 +4,8 @@ import { cookies } from "next/headers";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
 
-const local =
-  process.env.NODE_ENV === "development" &&
-  !process.env.NEXT_PUBLIC_SUPABASE_URL &&
-  !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+import { local, url, key } from "./config";
 async function client(write = true) {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL,
-    key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   if (!url || !key) return null;
   const jar = await cookies();
   return createServerClient(url, key, {
@@ -71,7 +66,7 @@ export async function authenticate(form: FormData) {
     if (!message) revalidatePath("/");
     return message;
   }
-  if (!db) return "Supabase est à configurer dans .env.local.";
+  if (!db) return "Connexion temporairement indisponible. Réessaie plus tard.";
   const { email, password, username } = result.data;
   const { error, data } = signup
     ? await db.auth.signUp({ email, password, options: { data: { username } } })
