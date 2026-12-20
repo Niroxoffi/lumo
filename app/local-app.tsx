@@ -1,7 +1,10 @@
 "use client";
 import { useState } from "react";
-import { ArrowLeft, Check, Eye, EyeOff, LogOut, UserRound } from "lucide-react";
+import { Check, Eye, EyeOff, LogOut, LockKeyhole, Mail, UserRound } from "lucide-react";
 import { Avatar } from "./pieces";
+import Scene from "./scene";
+import "./access.css";
+import "./scene.css";
 import "./local-app.css";
 
 type Account = { email: string; username: string; salt: string; hash: string; name: string; avatar: number };
@@ -55,5 +58,23 @@ export default function LocalApp() {
     </div>
   </section></main>;
   if(account) return <main className="local-home"><header className="home-header"><div className="local-brand">✦ lumo</div><button onClick={signOut} aria-label="Se déconnecter"><LogOut/></button></header><section className="welcome-card"><Avatar n={account.avatar} size={88}/><h1>Salut, {account.name} !</h1><p>Ton personnage est prêt pour jouer.</p><button className="save-character" onClick={()=>{setName(account.name);choose(account.avatar);make(true);}}>Modifier mon personnage</button></section><section className="local-games"><h2>Jeux populaires</h2>{["Dés","Mini-golf","Bowling","Échecs"].map(x=><div key={x}>{x}</div>)}</section></main>;
-  return <main className="local-access"><section className="local-card"><div className="local-scene"><div className="local-logo">✦ lumo</div></div><form onSubmit={submit}><h1>{register?"Créer ton compte":"Connexion"}</h1>{register&&<label><UserRound/><input required minLength={3} maxLength={20} pattern="[A-Za-z0-9_]{3,20}" placeholder="Pseudo" value={username} onChange={e=>setUsername(e.target.value)}/></label>}<label>@<input type="email" required maxLength={254} placeholder="E-mail" value={email} onChange={e=>setEmail(e.target.value)}/></label><label>♙<input type={show?"text":"password"} required minLength={8} maxLength={128} placeholder="Mot de passe (8 caractères minimum)" value={password} onChange={e=>setPassword(e.target.value)}/><button type="button" className="reveal" aria-label={show?"Masquer le mot de passe":"Afficher le mot de passe"} onClick={()=>reveal(!show)}>{show?<EyeOff/>:<Eye/>}</button></label>{error&&<div role="alert">{error}</div>}<button className="save-character" disabled={busy}>{busy?"Un instant…":register?"Créer mon compte":"Se connecter"}</button><button type="button" className="mode-link" onClick={()=>{mode(!register);report("");}}>{register?"J’ai déjà un compte":"Créer un compte"}</button><small>Compte enregistré uniquement sur cet appareil. Aucun e-mail de validation.</small></form></section></main>;
+  return <main className="access local-access-shell">
+    <section aria-label="lumo">
+      <div className={"entry " + (register ? "register" : "")}>
+        <Scene reduced={false} success={false} signup={register}/>
+        <div className="panels">
+          <form onSubmit={submit}>
+            <h1>{register ? "Inscription" : "Connexion"}</h1>
+            {register && <label><span><UserRound/><input required minLength={3} maxLength={20} pattern="[A-Za-z0-9_]{3,20}" placeholder="Pseudo" value={username} onChange={e=>setUsername(e.target.value)}/></span></label>}
+            <label><span><Mail/><input type="email" required maxLength={254} placeholder="E-mail" value={email} onChange={e=>setEmail(e.target.value)}/></span></label>
+            <div className="secret"><span><LockKeyhole/><input type={show?"text":"password"} required minLength={8} maxLength={128} placeholder="Mot de passe" value={password} onChange={e=>setPassword(e.target.value)}/><button type="button" aria-label={show?"Masquer le mot de passe":"Afficher le mot de passe"} onClick={()=>reveal(!show)}>{show?<EyeOff/>:<Eye/>}</button></span></div>
+            {error&&<div role="alert">{error}</div>}
+            <button className="primary" disabled={busy}>{busy?"Un instant…":register?"Créer un compte":"Se connecter"}</button>
+            <button type="button" className="switch" onClick={()=>{mode(!register);report("");}}>{register?"Se connecter":"Créer un compte"}</button>
+            <small className="local-note">Compte conservé sur cet appareil</small>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>;
 }

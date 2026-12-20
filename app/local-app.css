@@ -65,3 +65,10 @@
 .character-options form {display:grid;gap:8px;margin-top:13px}
 .character-options form label {font-weight:900}
 .character-options form input {height:46px;padding:0 12px;border:1px solid #e2e4ef;border-radius:13px}
+main.access.local-access-shell { align-items: center; }
+main.access.local-access-shell section { width:100%; }
+.local-access-shell .panels .local-note {
+ display:block;text-align:center;margin:0;color:#666c83;font-size:12px;
+}
+.local-access-shell .panels form .secret { margin:0 0 12px; }
+.local-access-shell .panels form .secret span { display:flex;align-items:center; }
