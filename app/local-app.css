@@ -72,3 +72,45 @@ main.access.local-access-shell section { width:100%; }
 }
 .local-access-shell .panels form .secret { margin:0 0 12px; }
 .local-access-shell .panels form .secret span { display:flex;align-items:center; }
+.home-page {
+ min-height:100svh;max-width:760px;margin:auto;padding:16px 14px 90px;
+ background:#f6f7fc;color:#141624;
+}
+.home-top {display:flex;align-items:center;gap:12px;margin:0 0 15px}
+.home-top .local-brand {margin-right:auto}
+.home-user,.home-bell {display:flex;align-items:center;gap:8px;border:0;background:transparent;color:#17192d;font-weight:950}
+.home-bell {font-size:25px}
+.home-feature {
+ position:relative;display:flex;align-items:end;width:100%;height:230px;padding:18px;
+ border:0;border-radius:24px;overflow:hidden;text-align:left;color:white;
+ background:radial-gradient(circle at 54% 40%,#116c9a,#00283e 70%);
+ box-shadow:0 10px 24px #17295025;
+}
+.home-feature>span {position:absolute;left:18px;bottom:15px;display:grid;gap:4px;text-shadow:0 2px 6px #0008}
+.home-feature small {font-size:11px;letter-spacing:1.5px}
+.home-feature strong {font-size:31px}
+.home-feature b {position:absolute;right:4px;bottom:3px;padding:8px 14px;border-radius:20px;background:white;color:#1149ef;text-shadow:none}
+.home-feature .pool-art {position:absolute;inset:10px 0 auto;left:20%;transform:scale(.88)}
+.home-section {margin-top:20px}
+.home-section h2 {margin:0 0 10px;font-size:21px}
+.popular-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.popular-grid button {
+ position:relative;display:flex;align-items:end;justify-content:flex-start;overflow:hidden;
+ min-height:112px;padding:9px;border:0;border-radius:17px;color:white;font-size:16px;
+ background:linear-gradient(145deg,#35a3d8,#4262c9 55%,#26346e);box-shadow:0 5px 13px #1e285526
+}
+.popular-grid button:nth-child(2){background:linear-gradient(145deg,#88cd5c,#168341)}
+.popular-grid button:nth-child(3){background:linear-gradient(145deg,#f3bd6a,#85502e)}
+.popular-grid button:nth-child(4){background:linear-gradient(145deg,#e56b40,#303449)}
+.popular-grid button:nth-child(5){background:linear-gradient(145deg,#c4db71,#328e40)}
+.popular-grid button:nth-child(6){background:linear-gradient(145deg,#4ebcaa,#194d52)}
+.popular-grid button svg {position:absolute;right:1px;top:3px;width:92px;height:68px;opacity:.85}
+.popular-grid button strong {position:relative;text-shadow:0 2px 5px #0007}
+.more-games {display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.more-games button {min-height:74px;padding:8px;border:0;border-radius:16px;color:white;background:linear-gradient(130deg,#283f72,#8173d7);font-weight:900;text-align:left}
+.home-nav {position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:20;display:flex;width:min(100%,520px);justify-content:space-around;padding:8px 10px max(8px,env(safe-area-inset-bottom));border:1px solid #e6e8f2;border-radius:22px 22px 0 0;background:#fffffff2;box-shadow:0 -4px 18px #17204418}
+.home-nav button {min-width:60px;min-height:42px;border:0;background:transparent;color:#5a6077;font-size:12px;font-weight:850}
+.home-nav [aria-current=page]{color:#1454ef}
+.profile-local {display:grid;justify-items:center;gap:10px;margin:20px auto;padding:24px;max-width:430px;border-radius:25px;background:white;box-shadow:0 10px 25px #18204418}
+.profile-local button {min-height:44px;padding:0 18px;border:0;border-radius:24px;color:white;background:#154bec;font-weight:900}
+@media(min-width:700px){.home-page{padding-top:24px}.popular-grid{grid-template-columns:repeat(3,1fr)}.popular-grid button{min-height:150px}.more-games{grid-template-columns:repeat(3,1fr)}}

@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Check, Eye, EyeOff, LogOut, LockKeyhole, Mail, UserRound } from "lucide-react";
-import { Avatar } from "./pieces";
+import { Avatar, Pool, TileArt } from "./pieces";
 import Scene from "./scene";
 import "./access.css";
 import "./scene.css";
@@ -19,6 +19,7 @@ async function digest(password: string, salt: string) {
 function read(): Account[] { try { const a=JSON.parse(localStorage.getItem(storage)||"[]"); return Array.isArray(a)?a:[]; } catch { return []; } }
 export default function LocalApp() {
   const [accounts,setAccounts]=useState<Account[]>([]);
+  const [view,setView]=useState("Accueil");
   const [account,setAccount]=useState<Account|null>(null);
   const [register,mode]=useState(false),[creator,make]=useState(false),[name,setName]=useState(""),[email,setEmail]=useState(""),[username,setUsername]=useState(""),[password,setPassword]=useState(""),[show,reveal]=useState(false),[avatar,choose]=useState(0),[tab,setTab]=useState("Cheveux"),[error,report]=useState(""),[busy,wait]=useState(false);
   async function submit(e:React.FormEvent<HTMLFormElement>) {
@@ -48,7 +49,7 @@ export default function LocalApp() {
   }
   function signOut(){setAccount(null);make(false);mode(false);setEmail("");setPassword("");report("");}
   if(account&&creator) return <main className="local-home"><section className="character-card">
-    <header><span/><h1>Mon avatar</h1><span/></header>
+    <header><button aria-label="Retour à l’accueil" onClick={()=>make(false)}>‹</button><h1>Mon avatar</h1><button aria-label="Mon profil" onClick={()=>make(false)}>⌂</button></header>
     <div className="character-stage"><div className="character-ring"/><Avatar n={avatar} size={160}/><strong>{name||account.username}</strong><small>@{account.username}</small></div>
     <div className="character-tabs">{["Cheveux","Visage","Tenue"].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>setTab(t)}>{t}</button>)}</div>
     <div className="character-options"><h2>{tab==="Cheveux"?"Couleur des cheveux":tab==="Visage"?"Style du visage":"Style de tenue"}</h2>
@@ -57,7 +58,18 @@ export default function LocalApp() {
       <form onSubmit={saveCharacter}><label htmlFor="char-name">Nom du personnage</label><input id="char-name" required minLength={3} maxLength={20} pattern="[A-Za-z0-9_]{3,20}" value={name} onChange={e=>setName(e.target.value)}/><small>3 à 20 lettres, chiffres ou _</small><button className="save-character">Enregistrer</button></form>
     </div>
   </section></main>;
-  if(account) return <main className="local-home"><header className="home-header"><div className="local-brand">✦ lumo</div><button onClick={signOut} aria-label="Se déconnecter"><LogOut/></button></header><section className="welcome-card"><Avatar n={account.avatar} size={88}/><h1>Salut, {account.name} !</h1><p>Ton personnage est prêt pour jouer.</p><button className="save-character" onClick={()=>{setName(account.name);choose(account.avatar);make(true);}}>Modifier mon personnage</button></section><section className="local-games"><h2>Jeux populaires</h2>{["Dés","Mini-golf","Bowling","Échecs"].map(x=><div key={x}>{x}</div>)}</section></main>;
+  if(account) return <main className="home-page">
+    <header className="home-top"><div className="local-brand">✦ lumo</div><button className="home-user" onClick={()=>setView("Profil")} aria-label="Mon profil"><Avatar n={account.avatar} size={42}/><strong>Bonjour, {account.name}</strong></button><button className="home-bell" aria-label="Notifications">♧</button></header>
+    {view==="Accueil" && <>
+      <button className="home-feature" onClick={()=>setView("Jeux")}><Pool/><span><small>À LA UNE</small><strong>Billard</strong><b>▶ Jouer</b></span></button>
+      <section className="home-section"><h2>Jeux populaires</h2><div className="popular-grid">{["Bowling","Mini-golf","Échecs","Karting","Tennis","Poker"].map((x,i)=><button key={x} onClick={()=>setView("Jeux")} style={{"--tile":i} as React.CSSProperties}><TileArt index={i%4}/><strong>{x}</strong></button>)}</div></section>
+      <section className="home-section"><h2>Encore plus de jeux</h2><div className="more-games">{["Rallye","Basket","Bataille navale","Fléchettes","Foot","Dominos"].map(x=><button key={x} onClick={()=>setView("Jeux")}>{x}</button>)}</div></section>
+    </>}
+    {view==="Profil"&&<section className="profile-local"><Avatar n={account.avatar} size={104}/><h1>{account.name}</h1><p>@{account.username}</p><button onClick={()=>{setName(account.name);choose(account.avatar);make(true)}}>✎ Modifier mon personnage</button><button onClick={signOut}>Se déconnecter</button></section>}
+    {view==="Jeux"&&<section className="profile-local"><h1>Jeux</h1><p>Choisis un jeu pour commencer.</p>{["Dés","Mini-golf","Bowling","Échecs"].map(x=><button key={x}>{x}</button>)}</section>}
+    {view==="Amis"&&<section className="profile-local"><h1>Mes amis</h1><p>Les profils sont enregistrés sur cet appareil.</p></section>}
+    <nav className="home-nav">{["Accueil","Amis","Jeux","Profil"].map(x=><button key={x} aria-current={view===x?"page":undefined} onClick={()=>setView(x)}>{x}</button>)}</nav>
+  </main>;
   return <main className="access local-access-shell">
     <section aria-label="lumo">
       <div className={"entry " + (register ? "register" : "")}>
