@@ -1,26 +1,28 @@
 import { local, url, key } from "./config";
 import { connection } from "next/server";
 import { identity } from "./auth";
+import { preload } from "react-dom";
 import Form from "./form";
-import Art from "./art";
 import Dashboard from "./dashboard";
-export default async function Page() {
+import "./access.css";
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ pin?: string }>;
+}) {
   await connection();
   const email = await identity();
   if (email) return <Dashboard email={email} key={email} />;
+  preload("/login/poster.webp", { as: "image" });
   return (
-    <main className="min-h-svh grid grid-cols-1 place-items-center">
-      <div className="relative min-w-0 w-full max-w-[410px]">
-        <Art />
+    <main className="access">
+      <section aria-label="lumo">
         {local || (url && key) ? (
-          <Form />
+          <Form pin={(await searchParams).pin === "1"} />
         ) : (
-          <div role="status" className="glass text-center">
-            <h1>Connexion indisponible</h1>Le service de comptes n’est pas
-            encore connecté. Réessaie plus tard.
-          </div>
+          <div role="status">Connexion indisponible. Réessaie plus tard.</div>
         )}
-      </div>
+      </section>
     </main>
   );
 }

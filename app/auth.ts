@@ -37,7 +37,7 @@ export async function logout() {
 export async function authenticate(form: FormData) {
   const mode = form.get("mode");
   const db = await client();
-  if (mode === "legacy") {
+  if (mode === "email" || mode === "register") {
     const result = z
       .object({
         email: z.string().trim().email().max(254),
@@ -50,21 +50,44 @@ export async function authenticate(form: FormData) {
     )
       return "Vérifie ton adresse e-mail.";
     const { email, password } = result.data;
+    const signup = mode === "register";
+    const username = signup
+      ? String(form.get("username") ?? "").trim()
+      : undefined;
+    if (signup && !/^[A-Za-z0-9_]{3,20}$/.test(username ?? ""))
+      return "Pseudo de 3 à 20 caractères (lettres, chiffres ou _).";
+    if (signup && password.length < 8) return "Utilise au moins 8 caractères.";
     if (local) {
-      const message = await (await import("./local")).enter(email, password);
+      const message = await (
+        await import("./local")
+      ).enter(email, password, username);
       if (message) return message;
     } else {
       if (!db) return "Service indisponible.";
-      const { error } = await db.auth.signInWithPassword({ email, password });
-      if (error)
-        return error.code === "email_not_confirmed"
-          ? "Confirme ton adresse e-mail."
-          : "E-mail ou mot de passe incorrect.";
+      if (signup) {
+        const { data, error } = await db.auth.signUp({
+          email,
+          password,
+          options: { data: { username } },
+        });
+        if (error)
+          return error.code === "weak_password"
+            ? "Choisis un mot de passe plus fort."
+            : "Inscription impossible. Vérifie le pseudo et l’adresse ou réessaie plus tard.";
+        if (!data.session)
+          return "Consulte tes e-mails pour confirmer ton compte, puis connecte-toi.";
+      } else {
+        const { error } = await db.auth.signInWithPassword({ email, password });
+        if (error)
+          return error.code === "email_not_confirmed"
+            ? "Confirme ton adresse e-mail."
+            : "E-mail ou mot de passe incorrect.";
+      }
     }
   } else {
     const result = z
       .object({
-        mode: z.enum(["signup", "login"]),
+        mode: z.literal("login"),
         username: z
           .string()
           .trim()
@@ -72,19 +95,15 @@ export async function authenticate(form: FormData) {
         password: z.string().regex(/^[0-9]{4}$/),
       })
       .safeParse(Object.fromEntries(form));
-    if (!result.success)
-      return "Vérifie ton pseudo et saisis exactement 4 chiffres.";
-    if (mode === "signup" && result.data.password !== form.get("confirm"))
-      return "Les deux codes sont différents.";
+    if (!result.success) return "Vérifie ton pseudo et ton code.";
     const message = await connectPin(
       db,
       result.data.username,
       result.data.password,
-      mode === "signup",
+      false,
     );
     if (message) return message;
   }
-  revalidatePath("/");
   return "";
 }
 export async function social(op: string, arg = "", extra = "") {

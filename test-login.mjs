@@ -1,0 +1,41 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+const browser = await chromium.launch({channel:"msedge"});
+const p = await browser.newPage({viewport:{width:375,height:667}});
+const id = "Demo"+randomUUID().slice(0,8), email=id+"@example.test", pass=randomUUID();
+const field = name=>p.locator("[name="+name+"]");
+const click = name=>p.getByRole("button",{name,exact:true}).click();
+const submit = ()=>p.locator(".primary").click();
+const status = pattern=>p.locator("form [role=status]").filter({hasText:pattern}).waitFor();
+const fill = async(password)=>{await field("email").fill(email);await field("password").fill(password)};
+const errors=[];
+p.on("pageerror",e=>errors.push(e.message));
+try {
+  await p.goto("http://127.0.0.1:3091",{waitUntil:"networkidle",timeout:60000});
+  p.setDefaultTimeout(15000);
+  await click("Créer un compte");
+  await field("username").fill("ab");
+  await fill("court");
+  assert.equal(await p.locator("form").evaluate(f=>f.checkValidity()),false);
+  await field("username").fill(id);
+  assert.equal(await p.locator("form").evaluate(f=>f.checkValidity()),false);
+  await fill(pass);
+  await submit();
+  await click("Avatar 3");
+  await click("Continuer");
+  const home=()=>p.getByText("Salut, "+id+" !").waitFor();
+  await home(); await p.reload(); await home();
+  console.log("OK inscription, session");
+  await click("Profil"); await click("Se déconnecter");
+  await click("Créer un compte"); await field("username").fill(id); await fill(pass); await submit();
+  await status(/déjà/);
+  console.log("OK doublon");
+  await p.locator(".switch").click();
+  await p.getByRole("heading",{name:"Connexion"}).waitFor();
+  await fill("erreur"); await submit(); await status(/incorrect/);
+  await fill(pass); await submit(); await home();
+  console.log("OK erreur, reconnexion");
+  assert.deepEqual(errors,[]);
+} catch(e){console.log((await p.locator("body").innerText()).slice(0,220),errors);throw e}
+finally{await browser.close()}

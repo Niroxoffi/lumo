@@ -1,0 +1,109 @@
+main.access {
+  background: var(--lumo-bg);
+  color: var(--lumo-text);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+}
+.access section {
+  width: min(100%, 410px);
+  background: var(--lumo-card);
+  box-shadow: var(--lumo-shadow);
+  border-radius: 34px;
+  overflow: hidden;
+}
+.access .golf {
+  background: url(/mini-golf.png) center top/100% 100% no-repeat;
+  aspect-ratio: 3/4;
+}
+.access form {
+  position: relative;
+  background: linear-gradient(white, #f8f8ff);
+  border-radius: 38px 38px 0 0;
+  margin-top: -44px;
+  padding: 27px 20px max(21px, env(safe-area-inset-bottom));
+}
+.access h1 {
+  text-align: left;
+  font-size: clamp(32px, 9vw, 40px);
+  font-weight: 1000;
+  line-height: 1.15;
+  letter-spacing: -0.055em;
+  margin: 0 0 18px;
+}
+.access label:not(.sr-only),
+.access .secret {
+  margin: 0 0 12px;
+}
+.access form span {
+  margin: 0;
+  background: #ededf6;
+  border: 1px solid #e4e4ee;
+  color: #33343f;
+  height: 58px;
+  border-radius: 20px;
+  gap: 14px;
+}
+.access input {
+  font-weight: 600;
+  width: 100%;
+}
+.access input::placeholder {
+  color: #454653;
+}
+.access svg {
+  width: 24px;
+  flex: none;
+  stroke-width: 1.7;
+}
+.access .primary {
+  margin: 24px 0 6px;
+  background: var(--lumo-blue);
+  box-shadow: none;
+  color: white;
+  border-radius: 999px;
+  height: 60px;
+  font-size: 22px;
+  font-weight: 900;
+}
+.access .switch,
+.access a {
+  display: grid;
+  place-items: center;
+  margin: auto;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 18px;
+  font-weight: 800;
+}
+.access :is(span:focus-within, button:focus-visible) {
+  outline-color: var(--lumo-blue);
+}
+.access [role="status"] {
+  padding: 12px;
+  color: #42206d;
+}
+.access button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+@media (max-width: 410px) {
+  .access section {
+    border-radius: 0;
+    min-height: 100svh;
+  }
+  .access .golf {
+    background-size: 100% 100%;
+    background-position: center 20%;
+    height: min(130vw, 61svh);
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .access button {
+    transition: none;
+    transform: none;
+  }
+}

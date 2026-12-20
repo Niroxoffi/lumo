@@ -128,6 +128,16 @@ export default function Dashboard({ email }: { email: string }) {
     );
     return () => clearInterval(timer);
   }, [tab, room?.code, me?.name]);
+  const previousRequests = useRef<number | null>(null);
+  useEffect(() => {
+    if (!data) return;
+    const total = data.people.filter((p) => p.link === "received").length;
+    if (previousRequests.current !== null && total > previousRequests.current)
+      document.dispatchEvent(
+        new CustomEvent("lumo-sound", { detail: "notification" }),
+      );
+    previousRequests.current = total;
+  }, [data]);
   const exit = (
     <form action={logout}>
       <button className="row mx-auto">
@@ -184,7 +194,7 @@ export default function Dashboard({ email }: { email: string }) {
               )}
               <h1>
                 {view === "Personnage"
-                  ? "Ton personnage"
+                  ? "Mon avatar"
                   : view === "Salon"
                     ? "Salon de dés"
                     : view}
@@ -363,10 +373,13 @@ export default function Dashboard({ email }: { email: string }) {
               </button>
               <div className="scores">
                 <div>
-                  <b>{me.played}</b>Parties jouées
+                  <b>{me.played}</b>Parties
                 </div>
                 <div>
                   <b>{me.wins}</b>Victoires
+                </div>
+                <div>
+                  <b>{friends.length}</b>Amis
                 </div>
               </div>
               <button className="primary" onClick={() => go("Classement")}>

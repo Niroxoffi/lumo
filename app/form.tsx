@@ -1,170 +1,227 @@
 "use client";
 import { useState } from "react";
-import {
-  Eye,
-  EyeOff,
-  Mail,
-  LockKeyhole,
-  UserRound,
-  ArrowRight,
-} from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
-import { authenticate } from "./auth";
-export default function Form() {
+import { Eye, EyeOff, Mail, LockKeyhole, UserRound } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import Scene from "./scene";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { LoaderCircle } from "lucide-react";
+import "./scene.css";
+export default function Form({ pin }: { pin: boolean }) {
   const [signup, toggle] = useState(false),
     [show, reveal] = useState(false),
     [message, report] = useState(""),
     [busy, wait] = useState(false);
-  const [legacy, setLegacy] = useState(false);
-  const reduced = useReducedMotion();
+  const prefers = useReducedMotion();
+  const [ready, setReady] = useState(false);
+  const reduced = ready && !!prefers;
+  const [intro, start] = useState(false),
+    [success, finish] = useState(false),
+    [errors, shake] = useState(0);
+  const router = useRouter();
+  useEffect(() => {
+    setReady(true);
+    try {
+      if (!sessionStorage.getItem("lumo-intro")) {
+        sessionStorage.setItem("lumo-intro", "1");
+        start(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      }
+    } catch {}
+  }, []);
   return (
-    <motion.form
-      key={String(signup) + String(legacy)}
-      initial={!signup || reduced ? false : { opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="glass"
-      onSubmit={async (e) => {
-        e.preventDefault();
-        if (busy) return;
-        const data = new FormData(e.currentTarget);
-        report("");
-        wait(true);
-        try {
-          report(await authenticate(data));
-        } catch {
-          report("Serveur inaccessible. Réessaie dans un instant.");
-        } finally {
-          wait(false);
-        }
-      }}
+    <div
+      className={
+        "entry " +
+        (intro ? "intro " : "") +
+        (signup ? "register " : "") +
+        (success ? "won" : "")
+      }
     >
-      <h1>{signup ? "Inscription" : "Connexion"}</h1>
-      <input
-        type="hidden"
-        name="mode"
-        value={legacy ? "legacy" : signup ? "signup" : "login"}
-      />
-      {!legacy && (
-        <label>
-          Pseudo
-          <span>
-            <UserRound />
+      <Scene reduced={reduced} success={success} signup={signup} />
+      <div className="panels">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.form
+            key={signup ? "signup" : "signin"}
+            exit={{
+              opacity: 0,
+              x: reduced ? 0 : -8,
+              transition: { duration: 0.09 },
+            }}
+            initial={{ opacity: 0, x: reduced ? 0 : 8 }}
+            animate={
+              success
+                ? { opacity: 0, y: reduced ? 0 : 450 }
+                : errors && !reduced
+                  ? { x: [0, -9, 8, -5, 4, 0] }
+                  : { x: 0, opacity: 1 }
+            }
+            transition={{
+              duration: 0.15,
+              layout: { type: "spring", stiffness: 230, damping: 26 },
+            }}
+            onFocus={() => start(false)}
+            onSubmit={async (e) => {
+              e.preventDefault();
+              if (busy || success) return;
+              const data = new FormData(e.currentTarget);
+              wait(true);
+              report("");
+              try {
+                const response = await fetch("/session", {
+                  method: "POST",
+                  headers: { "x-lumo": "login" },
+                  body: data,
+                });
+                if (!response.ok) throw Error();
+                const { message } = await response.json();
+                if (message) {
+                  report(message);
+                  document.dispatchEvent(
+                    new CustomEvent("lumo-sound", {
+                      detail: message.startsWith("Consulte")
+                        ? "success"
+                        : "error",
+                    }),
+                  );
+                  if (!message.startsWith("Consulte")) shake((n) => n + 1);
+                } else {
+                  start(false);
+                  finish(true);
+                  document.dispatchEvent(
+                    new CustomEvent("lumo-sound", { detail: "success" }),
+                  );
+                  setTimeout(() => router.refresh(), reduced ? 150 : 1100);
+                }
+              } catch {
+                report("Serveur inaccessible. Réessaie dans un instant.");
+              } finally {
+                wait(false);
+              }
+            }}
+          >
+            <h1>{signup ? "Inscription" : "Connexion"}</h1>
             <input
-              required
-              name="username"
-              autoComplete="username"
-              pattern="[A-Za-z0-9_]{3,20}"
-              title="3 à 20 lettres sans accent, chiffres ou _"
-              placeholder="Ton pseudo"
+              type="hidden"
+              name="mode"
+              value={pin ? "login" : signup ? "register" : "email"}
             />
-          </span>
-          <small>3 à 20 lettres sans accent, chiffres ou _</small>
-        </label>
-      )}
-      {legacy && (
-        <label>
-          E-mail
-          <span>
-            <Mail />
-            <input
-              required
-              type="email"
-              name="email"
-              autoComplete="email"
-              maxLength={254}
-              placeholder="toi@exemple.fr"
-            />
-          </span>
-        </label>
-      )}
-      <label htmlFor="password">
-        {legacy ? "Mot de passe" : "Code personnel à 4 chiffres"}
-      </label>
-      <span>
-        <LockKeyhole />
-        <input
-          id="password"
-          name="password"
-          required
-          type={show ? "text" : "password"}
-          minLength={legacy ? 1 : 4}
-          inputMode={legacy ? undefined : "numeric"}
-          pattern={legacy ? undefined : "[0-9]{4}"}
-          maxLength={legacy ? 128 : 4}
-          className={legacy ? "" : "pin"}
-          autoComplete={signup ? "new-password" : "current-password"}
-          placeholder={legacy ? "••••••••" : "••••"}
-        />
-        <button
-          type="button"
-          aria-label={
-            (show ? "Masquer" : "Afficher") +
-            (legacy ? " le mot de passe" : " le code")
-          }
-          onClick={() => reveal(!show)}
-        >
-          {show ? <EyeOff /> : <Eye />}
-        </button>
-      </span>
-      {signup && (
-        <>
-          <label>
-            Confirme ton code
-            <span>
-              <LockKeyhole />
-              <input
-                className="pin"
-                type={show ? "text" : "password"}
-                name="confirm"
-                required
-                inputMode="numeric"
-                pattern="[0-9]{4}"
-                maxLength={4}
-                autoComplete="new-password"
-                placeholder="••••"
-              />
-            </span>
-          </label>
-          <small>
-            Garde ce code pour toi. Il ne peut pas être récupéré par e-mail.
-          </small>
-        </>
-      )}
-      <p role="status">{message}</p>
-      <button disabled={busy} className="primary">
-        {busy ? "Un instant…" : signup ? "Créer mon compte" : "Se connecter"}
-        <ArrowRight />
-      </button>
-      <div className="text-center mt-3">
-        {signup ? "Déjà inscrit ?" : "Pas encore de compte ?"}{" "}
-        <button
-          className="underline underline-offset-4 font-black min-h-11"
-          type="button"
-          disabled={busy}
-          onClick={() => {
-            setLegacy(false);
-            toggle(!signup);
-            report("");
-            reveal(false);
-          }}
-        >
-          {signup ? "Se connecter" : "Créer un compte"}
-        </button>
+            {(signup || pin) && (
+              <label>
+                <span>
+                  <UserRound />
+                  <input
+                    aria-label="Pseudo"
+                    placeholder="Pseudo"
+                    required
+                    name="username"
+                    autoComplete={signup ? "nickname" : "username"}
+                    pattern="[A-Za-z0-9_]{3,20}"
+                    title="3 à 20 lettres, chiffres ou _"
+                    maxLength={20}
+                  />
+                </span>
+              </label>
+            )}
+            {!pin && (
+              <label>
+                <span>
+                  <Mail />
+                  <input
+                    aria-label="E-mail"
+                    placeholder="E-mail"
+                    required
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    maxLength={254}
+                  />
+                </span>
+              </label>
+            )}
+            <div className="secret">
+              <label htmlFor="password" className="sr-only">
+                {pin ? "Code" : "Mot de passe"}
+              </label>
+              <span>
+                <LockKeyhole />
+                <input
+                  id="password"
+                  name="password"
+                  required
+                  type={show ? "text" : "password"}
+                  autoComplete={signup ? "new-password" : "current-password"}
+                  minLength={signup ? 8 : 1}
+                  maxLength={pin ? 4 : 128}
+                  pattern={pin ? "[0-9]{4}" : undefined}
+                  inputMode={pin ? "numeric" : undefined}
+                  placeholder={
+                    pin
+                      ? "Code à 4 chiffres"
+                      : signup
+                        ? "Mot de passe (8 car. min.)"
+                        : "Mot de passe"
+                  }
+                />
+                <button
+                  type="button"
+                  aria-label={
+                    (show ? "Masquer" : "Afficher") +
+                    (pin ? " le code" : " le mot de passe")
+                  }
+                  onClick={() => reveal(!show)}
+                >
+                  <motion.div
+                    key={String(show)}
+                    initial={{ opacity: 0, scale: reduced ? 1 : 0.7 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                  >
+                    {show ? <EyeOff /> : <Eye />}
+                  </motion.div>
+                </button>
+              </span>
+            </div>
+            <div aria-live="polite">
+              {message && (
+                <motion.div
+                  key={errors}
+                  role="status"
+                  initial={{ opacity: 0, y: reduced ? 0 : -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                >
+                  {message}
+                </motion.div>
+              )}
+            </div>
+            <button className="primary" disabled={busy || success}>
+              {busy ? (
+                <LoaderCircle aria-label="Chargement" className="loader" />
+              ) : signup ? (
+                "Créer un compte"
+              ) : (
+                "Se connecter"
+              )}
+            </button>
+            {pin ? (
+              <a href="/">Connexion par e-mail</a>
+            ) : (
+              <button
+                className="switch"
+                disabled={busy || success}
+                type="button"
+                onClick={() => {
+                  start(false);
+                  shake(0);
+                  toggle(!signup);
+                  report("");
+                  reveal(false);
+                }}
+              >
+                {signup ? "Se connecter" : "Créer un compte"}
+              </button>
+            )}
+          </motion.form>
+        </AnimatePresence>
       </div>
-      {!signup && (
-        <button
-          className="block mx-auto min-h-11 underline underline-offset-4"
-          disabled={busy}
-          type="button"
-          onClick={() => {
-            setLegacy(!legacy);
-            report("");
-            reveal(false);
-          }}
-        >
-          {legacy ? "Connexion par code" : "Ancien compte par e-mail"}
-        </button>
-      )}
-    </motion.form>
+    </div>
   );
 }
