@@ -1,4 +1,6 @@
 "use client";
+import Recovery from "./recovery";
+
 import { useState } from "react";
 import { Eye, EyeOff, Mail, LockKeyhole, UserRound } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -7,7 +9,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { LoaderCircle } from "lucide-react";
 import "./scene.css";
-export default function Form({ pin }: { pin: boolean }) {
+export default function Form({ pin, recovery, code }: { pin: boolean; recovery: boolean; code?: string }) {
   const [signup, toggle] = useState(false),
     [show, reveal] = useState(false),
     [message, report] = useState(""),
@@ -39,8 +41,8 @@ export default function Form({ pin }: { pin: boolean }) {
     >
       <Scene reduced={reduced} success={success} signup={signup} />
       <div className="panels">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.form
+        {recovery ? <Recovery code={code} /> : <AnimatePresence mode="wait" initial={false}>
+          <motion.form method="post"
             key={signup ? "signup" : "signin"}
             exit={{
               opacity: 0,
@@ -180,6 +182,7 @@ export default function Form({ pin }: { pin: boolean }) {
                 </button>
               </span>
             </div>
+            {!signup && !pin && <a className="forgot" href="/?reset=1">Mot de passe oublié ?</a>}
             <div aria-live="polite">
               {message && (
                 <motion.div
@@ -220,7 +223,7 @@ export default function Form({ pin }: { pin: boolean }) {
               </button>
             )}
           </motion.form>
-        </AnimatePresence>
+        </AnimatePresence>}
       </div>
     </div>
   );

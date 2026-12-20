@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import { local, url, key } from "./config";
 import { connection } from "next/server";
 import { identity } from "./auth";
@@ -8,17 +9,20 @@ import "./access.css";
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ pin?: string }>;
+  searchParams: Promise<{ pin?: string; reset?: string; code?: string }>;
 }) {
   await connection();
-  const email = await identity();
+  const params = await searchParams;
+  const recovery = params.reset === "1" || (typeof params.code === "string" &&
+    (await cookies()).getAll().some(c => c.name.startsWith("lumo-recovery-code-verifier")));
+  const email = recovery ? null : await identity();
   if (email) return <Dashboard email={email} key={email} />;
   preload("/login/poster.webp", { as: "image" });
   return (
     <main className="access">
       <section aria-label="lumo">
         {local || (url && key) ? (
-          <Form pin={(await searchParams).pin === "1"} />
+          <Form pin={params.pin === "1"} recovery={recovery} code={params.code} />
         ) : (
           <div role="status">Connexion indisponible. Réessaie plus tard.</div>
         )}

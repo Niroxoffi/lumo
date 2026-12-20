@@ -26,7 +26,7 @@ export async function identity() {
   const db = await client(false);
   if (!db) return null;
   const { data } = await db.auth.getUser();
-  return data.user?.email ?? null;
+  return data.user?.email_confirmed_at ? data.user.email ?? null : null;
 }
 export async function logout() {
   const db = await client();
@@ -65,6 +65,13 @@ export async function authenticate(form: FormData) {
     } else {
       if (!db) return "Service indisponible.";
       if (signup) {
+        // Refuse to create auto-confirmed email accounts if the provider is misconfigured.
+        const settings = await fetch(url + "/auth/v1/settings", {
+          headers: { apikey: key! },
+          cache: "no-store",
+        }).then(r => r.ok ? r.json() : null).catch(() => null);
+        if (settings?.mailer_autoconfirm !== false)
+          return "Vérification par e-mail indisponible. Réessaie plus tard.";
         const { data, error } = await db.auth.signUp({
           email,
           password,
@@ -74,14 +81,21 @@ export async function authenticate(form: FormData) {
           return error.code === "weak_password"
             ? "Choisis un mot de passe plus fort."
             : "Inscription impossible. Vérifie le pseudo et l’adresse ou réessaie plus tard.";
-        if (!data.session)
-          return "Consulte tes e-mails pour confirmer ton compte, puis connecte-toi.";
+        if (data.session) {
+          await db.auth.signOut({ scope: "local" });
+          return "Vérification par e-mail indisponible. Réessaie plus tard.";
+        }
+        return "Consulte tes e-mails pour confirmer ton compte, puis connecte-toi. Si tu as déjà un compte, utilise Mot de passe oublié.";
       } else {
-        const { error } = await db.auth.signInWithPassword({ email, password });
+        const { data, error } = await db.auth.signInWithPassword({ email, password });
         if (error)
           return error.code === "email_not_confirmed"
             ? "Confirme ton adresse e-mail."
             : "E-mail ou mot de passe incorrect.";
+        if (!data.user?.email_confirmed_at) {
+          await db.auth.signOut({ scope: "local" });
+          return "Confirme ton adresse e-mail.";
+        }
       }
     }
   } else {
@@ -118,6 +132,8 @@ export async function social(op: string, arg = "", extra = "") {
       return await (await import("./local")).socialLocal(op, arg, extra);
     const db = await client();
     if (!db) return null;
+    const user = await db.auth.getUser();
+    if (!user.data.user?.email_confirmed_at) return null;
     const { data, error } = await db.rpc("social", { op, arg, extra });
     if (error) throw error;
     return data;
