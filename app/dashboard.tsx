@@ -50,12 +50,17 @@ type Data = {
 const tabs = ["Accueil", "Amis", "Jeux", "Profil"];
 const icons = [House, UsersRound, Gamepad2, UserRound];
 const tiles = ["Bowling", "Mini-golf", "Échecs", "Dés"];
+const avatarStyles = ["Lunettes", "Casque", "Couronne", "Cœur", "Étoile", "Énergie"];
+const hairColors = ["#3b241d", "#8d5532", "#bf8957", "#f0c27b", "#a74431", "#25232a"];
 
 export default function Dashboard({ email }: { email: string }) {
   const [data, setData] = useState<Data>(),
     [tab, setTab] = useState("Accueil"),
     [query, search] = useState(""),
     [avatar, choose] = useState(0),
+    [characterName, nameCharacter] = useState(""),
+    [creatorTab, setCreatorTab] = useState("Cheveux"),
+    [hairColor, setHairColor] = useState(avatar % 6),
     [error, report] = useState(""),
     [copied, copy] = useState(false);
   const reduced = useReducedMotion(),
@@ -219,49 +224,49 @@ export default function Dashboard({ email }: { email: string }) {
         >
           {error && <p role="alert">{error}</p>}
           {view === "Personnage" && (
-            <div className="glass center">
-              <div className="portrait">
-                <Avatar n={avatar} size={122} />
+            <div className="creator-screen">
+              <div className="creator-hero">
+                <div className="creator-back">
+                  {me.name && <button className="round" aria-label="Retour au profil" onClick={back}><ArrowLeft /></button>}
+                  <h2>Mon avatar</h2>
+                  <span />
+                </div>
+                <div className="creator-stage">
+                  <div className="creator-glow" />
+                  <Avatar n={avatar} size={180} />
+                  <div className="creator-name">{characterName || me.username}</div>
+                  <div className="creator-handle">@{me.username}</div>
+                </div>
+                <div className="creator-tabs" role="tablist" aria-label="Personnaliser le personnage">
+                  {["Cheveux", "Visage", "Tenue"].map(tab => (
+                    <button key={tab} role="tab" aria-selected={creatorTab === tab}
+                      onClick={() => setCreatorTab(tab)}>{tab}</button>
+                  ))}
+                </div>
               </div>
-              <div className="avatars">
-                {Array.from({ length: 8 }, (_, n) => (
-                  <button
-                    key={n}
-                    aria-label={"Avatar " + (n + 1)}
-                    aria-pressed={avatar === n}
-                    onClick={() => choose(n)}
-                  >
-                    <Avatar n={n} size={54} />
-                  </button>
-                ))}
+              <div className="creator-options">
+                <div className="creator-section-title">{creatorTab === "Cheveux" ? "Couleur des cheveux" : creatorTab === "Visage" ? "Style du visage" : "Style de tenue"}</div>
+                <div className="creator-swatches" aria-label="Couleur des cheveux">
+                  {hairColors.map((color,n)=><button key={color} aria-label={"Couleur "+(n+1)}
+                    aria-pressed={hairColor===n} style={{"--swatch":color} as React.CSSProperties}
+                    onClick={()=>{setHairColor(n);choose(n)}}>{hairColor===n&&<Check size={18}/>}</button>)}
+                </div>
+                <div className="creator-section-title">Choisis ton style</div>
+                <div className="creator-styles">
+                  {Array.from({length:6},(_,n)=><button key={n} aria-label={"Style "+avatarStyles[n]}
+                    aria-pressed={avatar===n} onClick={()=>choose(n)}>
+                    <Avatar n={n} size={68}/><span>{avatarStyles[n]}</span>
+                  </button>)}
+                </div>
+                <form onSubmit={e=>{e.preventDefault();void run("save",
+                  String(new FormData(e.currentTarget).get("nickname")),String(avatar));}}>
+                  <label htmlFor="character-name">Nom du personnage</label>
+                  <input id="character-name" value={characterName || me.name || me.username}
+                    onChange={e=>nameCharacter(e.target.value)} name="nickname"
+                    pattern="[A-Za-z0-9_]{3,20}" required maxLength={20}/>
+                  <button className="primary">{me.name ? "Enregistrer" : "Enregistrer mon personnage"}</button>
+                </form>
               </div>
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  void run(
-                    "save",
-                    String(new FormData(e.currentTarget).get("nickname")),
-                    String(avatar),
-                  );
-                }}
-              >
-                <label>
-                  Nom du personnage
-                  <span>
-                    <input
-                      defaultValue={me.name ?? me.username}
-                      name="nickname"
-                      pattern="[A-Za-z0-9_]{3,20}"
-                      required
-                      maxLength={20}
-                    />
-                  </span>
-                </label>
-                <small>3 à 20 lettres sans accent, chiffres ou _</small>
-                <button className="primary">
-                  {me.name ? "Enregistrer" : "Continuer"}
-                </button>
-              </form>
               {!me.name && exit}
             </div>
           )}
