@@ -7,7 +7,7 @@ for(let width of [390,768,1440,3840]){
 const height=width>1400?1080:844
 await p.setViewportSize({width,height})
 await p.evaluate(()=>document.fonts.ready)
-await p.evaluate(()=>Promise.all(Array.from(document.images,img=>img.decode().catch(()=>{}))))
+await p.evaluate(()=>Promise.all(Array.from(document.images,img=>{img.loading="eager";return img.decode()})))
 let after=out+"apres"+width+".png"
 await p.screenshot({path:after,animations:"disabled"})
 await p.screenshot({path:out+"page"+width+".png",fullPage:true,animations:"disabled"})
