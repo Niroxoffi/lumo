@@ -1,4 +1,6 @@
 "use client";
+import Verified from "./verified";
+import MailNotice from "./mail-notice";
 import Recovery from "./recovery";
 
 import { useEffect, useState } from "react";
@@ -6,7 +8,7 @@ import { Eye, EyeOff, Mail, LockKeyhole, UserRound } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import Scene from "./scene";
 import "./scene.css";
-export default function Form({ pin, recovery, code }: { pin: boolean; recovery: boolean; code?: string }) {
+export default function Form({ pin, recovery, code, verify }: { verify: boolean; pin: boolean; recovery: boolean; code?: string }) {
   const [signup, toggle] = useState(false),
     [show, reveal] = useState(false),
     [message, report] = useState(""),
@@ -68,24 +70,21 @@ export default function Form({ pin, recovery, code }: { pin: boolean; recovery: 
         (success ? "won" : "")
       }
     >
-      <Scene reduced={reduced} success={success} signup={signup} />
+      <Scene reduced={reduced || verify || !!pendingEmail || recovery} success={success} signup={signup} />
       <div className="panels">
-        {recovery ? <Recovery code={code} /> : pendingEmail ? (
-          <form className="recovery" method="post" onSubmit={e => {
+        {verify ? <Verified code={code} /> : recovery ? <Recovery code={code} /> : pendingEmail ? (
+          <form className="recovery mail-panel" method="post" onSubmit={e => {
             e.preventDefault();
             void submit(new FormData(e.currentTarget));
           }}>
-            <h1>Confirme ton adresse</h1>
-            <p>Consulte tes e-mails à <strong style={{overflowWrap:"anywhere"}}>{pendingEmail}</strong> et ouvre le lien de confirmation.</p>
-            <p>Rien reçu ? Vérifie les indésirables. Si ton compte est déjà confirmé, connecte-toi.</p>
+            <MailNotice email={pendingEmail} />
             <input type="hidden" name="mode" value="resend" />
             <input type="hidden" name="email" value={pendingEmail} />
             {message && <div role="status">{message}</div>}
-            <button disabled={busy} className="primary">{busy ? "Renvoi en cours…" : "Renvoyer le lien"}</button>
-            <button type="button" className="switch" disabled={busy} onClick={() => {
+            <button disabled={busy} className="resend-link">{busy ? "Renvoi en cours…" : "Renvoyer le lien"}</button>
+            <button type="button" className="switch primary" disabled={busy} onClick={() => {
               confirm(""); report(""); toggle(false); reveal(false);
             }}>Se connecter</button>
-            <a href="/?reset=1">Mot de passe oublié ?</a>
           </form>
         ) : (
           <form method="post" key={signup ? "signup" : "signin"}

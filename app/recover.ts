@@ -34,7 +34,8 @@ export async function recover(data: FormData) {
       },
     },
   });
-  const code = data.get("code");
+  const hash = data.get("hash");
+  const code = hash ?? data.get("code");
   if (code === null) {
     const email = z.string().trim().email().max(254).safeParse(data.get("email"));
     if (!email.success) return "Vérifie ton adresse e-mail.";
@@ -45,12 +46,14 @@ export async function recover(data: FormData) {
     if (error && error.status && error.status >= 500) return "Envoi indisponible. Réessaie plus tard.";
     return "sent";
   }
-  if (typeof code !== "string" || !code || code.length > 512 || !values.size) return expired;
+  if (typeof code !== "string" || !code || code.length > 512 || (!hash && !values.size)) return expired;
   const password = data.get("password");
   if (typeof password !== "string" || password.length < 8 || password.length > 128)
     return "Choisis un mot de passe de 8 à 128 caractères.";
   if (password !== data.get("confirm")) return "Les mots de passe ne correspondent pas.";
-  const result = await db.auth.exchangeCodeForSession(code);
+  const result = hash
+    ? await db.auth.verifyOtp({ type: "recovery", token_hash: code })
+    : await db.auth.exchangeCodeForSession(code);
   if (result.error || !result.data.session) return expired;
   try {
     const { error } = await db.auth.updateUser({ password });

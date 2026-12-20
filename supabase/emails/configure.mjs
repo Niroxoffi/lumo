@@ -9,7 +9,7 @@ const changes = {
   mailer_templates_recovery_content: await template("recovery"),
 };
 for (const body of [changes.mailer_templates_confirmation_content, changes.mailer_templates_recovery_content]) {
-  if (!body.includes("{{ .ConfirmationURL }}")) throw new Error("Lien de confirmation manquant");
+  if (!body.includes("{{ .TokenHash }}")) throw new Error("Lien de confirmation manquant");
 }
 if (!process.argv.includes("--apply")) {
   console.log("Modèles valides. Aucun réglage modifié.");

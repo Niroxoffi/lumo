@@ -655,3 +655,87 @@ main.access .entry [role=alert] {
   border-radius: 14px;
   font-size: 15px;
 }
+main.access .entry .panels form.mail-panel {
+  text-align: center;
+  padding-top: 20px;
+}
+.mail-notice {
+  color: #485475;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.mail-badge {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: -50px auto 10px;
+  border: 5px solid white;
+  border-radius: 50%;
+  color: white;
+  background: linear-gradient(145deg,#467fff,#003aea);
+  box-shadow: 0 6px 16px #1049ed33;
+}
+main.access .mail-badge svg { width: 28px; height: 28px; }
+.mail-caption {
+  font-size: 11px;
+  font-weight: 900;
+  color: #1246df;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+}
+main.access .entry .mail-panel h1 {
+  margin: 6px 0 10px;
+  font-size: clamp(24px, 3.5svh, 30px);
+  text-align: center;
+}
+main.access .mail-notice p { margin: 0 auto 9px; max-width: 34ch; }
+.mail-notice strong { display: block; overflow-wrap: anywhere; color: #111d43; font-weight: 900; }
+main.access .mail-notice .open-inbox {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  color: #1049ed;
+  background: #eaf0ff;
+  border-radius: 22px;
+  text-decoration: none;
+}
+main.access .open-inbox svg { width: 18px; }
+.mail-notice small { display: block; margin-top: 12px; font-size: 13px; }
+main.access .mail-panel .resend-link {
+  min-height: 42px;
+  color: #1049ed;
+  font-weight: 900;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+main.access .entry .mail-panel .primary {
+  margin: 4px 0 6px;
+  height: 50px;
+  color: white;
+  font-size: 18px;
+  text-decoration: none;
+}
+main.access .entry .verified-card {
+  padding: 18px 26px 26px;
+  text-align: center;
+  color: #485475;
+  line-height: 1.5;
+}
+main.access .verified-card .mail-badge { margin: 0 auto 15px; }
+main.access .entry .verified-card h1 {
+  margin: 9px 0 12px;
+  font-size: clamp(26px, 4svh, 34px);
+  text-align: center;
+}
+main.access .entry .verified-card .primary {
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+}
+main.access .entry p:not(:empty) {
+  padding: 0;
+  background: transparent;
+  color: #485475;
+}
+main.access .entry .golf { background: #5daffd url(/login/poster.webp) center / cover no-repeat; }

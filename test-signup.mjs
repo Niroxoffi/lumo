@@ -9,7 +9,7 @@ try {
   await page.goto(process.env.LUMO_TEST_URL || "http://127.0.0.1:3088", {waitUntil:"networkidle"});
   await page.locator(".switch").click();
   for (const [name, value] of Object.entries({
-    username: "TestABC", email: "sample@example.test", password: "test-only-1234"
+    username: "TestABC", email: "sample@gmail.com", password: "test-only-1234"
   })) await page.locator("[name="+name+"]").fill(value);
   async function check(text) {
     await page.locator(".primary").click();
@@ -22,7 +22,9 @@ try {
   await check(/inattendue/);
   result = { confirmation: true };
   await check(/Consulte tes e-mails/);
-  await check(/Demande de renvoi/);
+  await page.getByRole("link", {name: "Ouvrir Gmail"}).waitFor();
+  await page.locator(".resend-link").click();
+  await page.getByText(/Demande de renvoi/).waitFor();
   await page.locator(".switch").click();
   await page.getByRole("heading",{name:"Connexion"}).waitFor();
   console.log("OK WebKit • erreur visible, réponse vide, confirmation, renvoi, retour");

@@ -42,7 +42,7 @@ export async function authenticate(form: FormData) {
     if (!email.success || email.data.toLowerCase().endsWith("@pin.lumo.invalid"))
       return "Vérifie ton adresse e-mail.";
     if (!db || local) return "Envoi indisponible.";
-    const { error } = await db.auth.resend({ type: "signup", email: email.data });
+    const { error } = await db.auth.resend({ type: "signup", email: email.data, options: { emailRedirectTo: "https://lumo-theta-one.vercel.app/?verify=1" } });
     if (error?.status === 429) return "Trop de demandes. Patiente quelques minutes avant de réessayer.";
     if (error) return "Renvoi impossible. Vérifie ton adresse ou réessaie plus tard.";
     return { confirmation: true };
@@ -86,7 +86,7 @@ export async function authenticate(form: FormData) {
         const { data, error } = await db.auth.signUp({
           email,
           password,
-          options: { data: { username } },
+          options: { data: { username }, emailRedirectTo: "https://lumo-theta-one.vercel.app/?verify=1" },
         });
         if (error) {
           // Keep email addresses, passwords and raw provider messages out of logs.

@@ -1,0 +1,12 @@
+project_id = "lumo"
+
+[auth]
+site_url = "https://lumo-theta-one.vercel.app"
+
+[auth.email.template.confirmation]
+subject = "Lumo — Confirme ton adresse e-mail"
+content_path = "./supabase/emails/confirmation.html"
+
+[auth.email.template.recovery]
+subject = "Lumo — Réinitialise ton mot de passe"
+content_path = "./supabase/emails/recovery.html"
