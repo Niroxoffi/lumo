@@ -21,6 +21,17 @@ try {
   await db.exec(
     await readFile(new URL("./supabase/schema.sql", import.meta.url), "utf8"),
   );
+  await db.exec(await readFile("./supabase/pin.sql", "utf8"));
+  for (let i = 0; i < 6; i++)
+    assert.equal(
+      (await db.query("select public.pin_attempt('demo',5) ok")).rows[0].ok,
+      i < 5,
+    );
+  await db.exec("set role authenticated");
+  await assert.rejects(db.query("select public.pin_attempt('demo',5,true)"), {
+    code: "42501",
+  });
+  await db.exec("reset role");
   const add = (id, username) =>
     db.query("insert into auth.users values ($1,$2)", [
       id,

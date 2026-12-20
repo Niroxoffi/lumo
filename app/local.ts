@@ -148,7 +148,7 @@ export async function socialLocal(op: string, arg: string, extra: string) {
     ]);
     // Keep browser test accounts out of ordinary local searches and leaderboards.
     const fixtures = await tx.query<{ id: string }>(
-      "select id from auth.users where email ~ '^test[0-9a-f]{8}@example[.]test$'",
+      "select id from auth.users where email ~ '^test[0-9a-f]{8}@(example[.]test|pin[.]lumo[.]invalid)$'",
     );
     const tests = new Set(fixtures.rows.map((r) => r.id));
     await tx.exec("set local role authenticated");
@@ -164,4 +164,19 @@ export async function socialLocal(op: string, arg: string, extra: string) {
     );
     return result;
   });
+}
+
+let limits: Promise<unknown> | undefined;
+export async function attempt(name: string, reset = false) {
+  const db = await database();
+  await (limits ??= readFile(
+    path.join(process.cwd(), "supabase/pin.sql"),
+    "utf8",
+  ).then((sql) => db.exec(sql)));
+  return (
+    await db.query<{ allowed: boolean }>(
+      "select public.pin_attempt($1,5,$2) allowed",
+      [name, reset],
+    )
+  ).rows[0].allowed;
 }

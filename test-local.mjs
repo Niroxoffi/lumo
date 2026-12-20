@@ -1,7 +1,7 @@
 import { chromium } from "playwright";
 import { randomUUID } from "node:crypto";
 const url = "http://127.0.0.1:" + (process.env.PORT || 3000);
-const pass = randomUUID(),
+const pass = "0361",
   sessions = [];
 const click = (p, name) => p.getByRole("button", { name, exact: true }).click();
 const shot = async (p, name) => {
@@ -23,7 +23,7 @@ try {
     await page.goto(url, { waitUntil: "networkidle" });
     await click(page, "Créer un compte");
     await page.locator("[name=username]").fill(username);
-    await page.locator("[name=email]").fill(email);
+    await page.locator("[name=confirm]").fill(pass);
     await page.locator("#password").fill(pass);
     await page.locator(".primary").click();
     await click(page, "Avatar 3");
@@ -53,14 +53,14 @@ try {
   await b.getByText("Résultats").waitFor();
   await click(a, "Retour à l’accueil");
   await click(a, "Profil");
-  await a.getByText(email).waitFor();
+  await a.getByText("@" + sessions[0].username).waitFor();
   await shot(a, "profil");
   await click(a, "Se déconnecter");
-  await a.locator("[name=email]").fill(email);
+  await a.locator("[name=username]").fill(sessions[0].username.toLowerCase());
   await a.locator("#password").fill(pass);
   await a.locator(".primary").click();
   await click(a, "Profil");
-  await a.getByText(email).waitFor();
+  await a.getByText("@" + sessions[0].username).waitFor();
   await click(a, "Se déconnecter");
   await b.reload();
   await b.getByText("Résultats").waitFor();

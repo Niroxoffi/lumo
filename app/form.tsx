@@ -15,10 +15,11 @@ export default function Form() {
     [show, reveal] = useState(false),
     [message, report] = useState(""),
     [busy, wait] = useState(false);
+  const [legacy, setLegacy] = useState(false);
   const reduced = useReducedMotion();
   return (
     <motion.form
-      key={String(signup)}
+      key={String(signup) + String(legacy)}
       initial={!signup || reduced ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       className="glass"
@@ -38,8 +39,12 @@ export default function Form() {
       }}
     >
       <h1>{signup ? "Inscription" : "Connexion"}</h1>
-      <input type="hidden" name="mode" value={signup ? "signup" : "login"} />
-      {signup && (
+      <input
+        type="hidden"
+        name="mode"
+        value={legacy ? "legacy" : signup ? "signup" : "login"}
+      />
+      {!legacy && (
         <label>
           Pseudo
           <span>
@@ -56,21 +61,25 @@ export default function Form() {
           <small>3 à 20 lettres sans accent, chiffres ou _</small>
         </label>
       )}
-      <label>
-        E-mail
-        <span>
-          <Mail />
-          <input
-            required
-            type="email"
-            name="email"
-            autoComplete="email"
-            maxLength={254}
-            placeholder="toi@exemple.fr"
-          />
-        </span>
+      {legacy && (
+        <label>
+          E-mail
+          <span>
+            <Mail />
+            <input
+              required
+              type="email"
+              name="email"
+              autoComplete="email"
+              maxLength={254}
+              placeholder="toi@exemple.fr"
+            />
+          </span>
+        </label>
+      )}
+      <label htmlFor="password">
+        {legacy ? "Mot de passe" : "Code personnel à 4 chiffres"}
       </label>
-      <label htmlFor="password">Mot de passe</label>
       <span>
         <LockKeyhole />
         <input
@@ -78,19 +87,49 @@ export default function Form() {
           name="password"
           required
           type={show ? "text" : "password"}
-          minLength={signup ? 8 : 1}
-          maxLength={128}
+          minLength={legacy ? 1 : 4}
+          inputMode={legacy ? undefined : "numeric"}
+          pattern={legacy ? undefined : "[0-9]{4}"}
+          maxLength={legacy ? 128 : 4}
+          className={legacy ? "" : "pin"}
           autoComplete={signup ? "new-password" : "current-password"}
-          placeholder={signup ? "8 caractères minimum" : "••••••••"}
+          placeholder={legacy ? "••••••••" : "••••"}
         />
         <button
           type="button"
-          aria-label={(show ? "Masquer" : "Afficher") + " le mot de passe"}
+          aria-label={
+            (show ? "Masquer" : "Afficher") +
+            (legacy ? " le mot de passe" : " le code")
+          }
           onClick={() => reveal(!show)}
         >
           {show ? <EyeOff /> : <Eye />}
         </button>
       </span>
+      {signup && (
+        <>
+          <label>
+            Confirme ton code
+            <span>
+              <LockKeyhole />
+              <input
+                className="pin"
+                type={show ? "text" : "password"}
+                name="confirm"
+                required
+                inputMode="numeric"
+                pattern="[0-9]{4}"
+                maxLength={4}
+                autoComplete="new-password"
+                placeholder="••••"
+              />
+            </span>
+          </label>
+          <small>
+            Garde ce code pour toi. Il ne peut pas être récupéré par e-mail.
+          </small>
+        </>
+      )}
       <p role="status">{message}</p>
       <button disabled={busy} className="primary">
         {busy ? "Un instant…" : signup ? "Créer mon compte" : "Se connecter"}
@@ -103,6 +142,7 @@ export default function Form() {
           type="button"
           disabled={busy}
           onClick={() => {
+            setLegacy(false);
             toggle(!signup);
             report("");
             reveal(false);
@@ -111,6 +151,20 @@ export default function Form() {
           {signup ? "Se connecter" : "Créer un compte"}
         </button>
       </div>
+      {!signup && (
+        <button
+          className="block mx-auto min-h-11 underline underline-offset-4"
+          disabled={busy}
+          type="button"
+          onClick={() => {
+            setLegacy(!legacy);
+            report("");
+            reveal(false);
+          }}
+        >
+          {legacy ? "Connexion par code" : "Ancien compte par e-mail"}
+        </button>
+      )}
     </motion.form>
   );
 }

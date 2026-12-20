@@ -348,7 +348,9 @@ export default function Dashboard({ email }: { email: string }) {
               <Avatar n={me.avatar} size={116} />
               <h2>{me.name}</h2>
               <div>@{me.username}</div>
-              <div className="break-all">{email}</div>
+              {!email.endsWith("@pin.lumo.invalid") && (
+                <div className="break-all">{email}</div>
+              )}
               <button
                 className="row mx-auto"
                 onClick={() => {

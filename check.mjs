@@ -18,14 +18,15 @@ try {
       await p.evaluate(
         () =>
           document.documentElement.scrollWidth === 390 &&
+          document.querySelector("form").getBoundingClientRect().right <= 390 &&
           getComputedStyle(document.querySelector("i")).animationName ===
             "none",
       ),
     );
     await p.screenshot({ path: mode + ".png", fullPage: true });
-    await p.getByLabel("Afficher le mot de passe").click();
+    await p.getByLabel("Afficher le code").click();
     assert.equal(await p.locator("#password").getAttribute("type"), "text");
-    await p.getByLabel("Masquer le mot de passe").click();
+    await p.getByLabel("Masquer le code").click();
     assert.equal(await p.locator("#password").getAttribute("type"), "password");
     assert(
       await p.evaluate(() => !document.querySelector("form").checkValidity()),

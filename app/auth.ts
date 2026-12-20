@@ -1,6 +1,7 @@
 "use server";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { connectPin } from "./pin";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
 
@@ -33,53 +34,56 @@ export async function logout() {
   await db?.auth.signOut({ scope: "local" });
   revalidatePath("/");
 }
-const messages: Record<string, string> = {
-  invalid_credentials: "E-mail ou mot de passe incorrect.",
-  email_not_confirmed: "Confirme ton adresse e-mail avant de te connecter.",
-  user_already_exists: "Compte déjà existant. Essaie de te connecter.",
-  weak_password: "Choisis un mot de passe plus robuste.",
-  unexpected_failure:
-    "Inscription impossible. Vérifie la configuration des profils.",
-};
 export async function authenticate(form: FormData) {
-  const signup = form.get("mode") === "signup";
-  const result = z
-    .object({
-      email: z.string().trim().email().max(254),
-      password: z
-        .string()
-        .min(signup ? 8 : 1)
-        .max(128),
-      username: signup
-        ? z.string().regex(/^[A-Za-z0-9_]{3,20}$/)
-        : z.undefined().optional(),
-    })
-    .safeParse(Object.fromEntries(form));
-  if (!result.success)
-    return "Vérifie ton e-mail, ton mot de passe et les champs indiqués.";
+  const mode = form.get("mode");
   const db = await client();
-  if (local) {
-    const { email, password, username } = result.data;
-    const message = await (
-      await import("./local")
-    ).enter(email, password, username);
-    if (!message) revalidatePath("/");
-    return message;
+  if (mode === "legacy") {
+    const result = z
+      .object({
+        email: z.string().trim().email().max(254),
+        password: z.string().min(1).max(128),
+      })
+      .safeParse(Object.fromEntries(form));
+    if (
+      !result.success ||
+      result.data.email.toLowerCase().endsWith("@pin.lumo.invalid")
+    )
+      return "Vérifie ton adresse e-mail.";
+    const { email, password } = result.data;
+    if (local) {
+      const message = await (await import("./local")).enter(email, password);
+      if (message) return message;
+    } else {
+      if (!db) return "Service indisponible.";
+      const { error } = await db.auth.signInWithPassword({ email, password });
+      if (error)
+        return error.code === "email_not_confirmed"
+          ? "Confirme ton adresse e-mail."
+          : "E-mail ou mot de passe incorrect.";
+    }
+  } else {
+    const result = z
+      .object({
+        mode: z.enum(["signup", "login"]),
+        username: z
+          .string()
+          .trim()
+          .regex(/^[A-Za-z0-9_]{3,20}$/),
+        password: z.string().regex(/^[0-9]{4}$/),
+      })
+      .safeParse(Object.fromEntries(form));
+    if (!result.success)
+      return "Vérifie ton pseudo et saisis exactement 4 chiffres.";
+    if (mode === "signup" && result.data.password !== form.get("confirm"))
+      return "Les deux codes sont différents.";
+    const message = await connectPin(
+      db,
+      result.data.username,
+      result.data.password,
+      mode === "signup",
+    );
+    if (message) return message;
   }
-  if (!db) return "Connexion temporairement indisponible. Réessaie plus tard.";
-  const { email, password, username } = result.data;
-  const { error, data } = signup
-    ? await db.auth.signUp({ email, password, options: { data: { username } } })
-    : await db.auth.signInWithPassword({ email, password });
-  if (error)
-    return error.status === 429
-      ? "Trop de tentatives. Réessaie dans un instant."
-      : (messages[error.code ?? ""] ??
-          (signup
-            ? "Inscription impossible. Essaie un autre pseudo ou vérifie la configuration."
-            : "Connexion impossible. Vérifie ta connexion et réessaie."));
-  if (!data.session)
-    return "Consulte tes e-mails pour confirmer ton compte, puis connecte-toi.";
   revalidatePath("/");
   return "";
 }

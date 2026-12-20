@@ -9,8 +9,8 @@ export default async function Page() {
   const email = await identity();
   if (email) return <Dashboard email={email} key={email} />;
   return (
-    <main className="min-h-svh grid place-items-center">
-      <div className="relative w-full max-w-[410px]">
+    <main className="min-h-svh grid grid-cols-1 place-items-center">
+      <div className="relative min-w-0 w-full max-w-[410px]">
         <Art />
         {local || (url && key) ? (
           <Form />

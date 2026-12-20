@@ -285,3 +285,21 @@ i {
     transform: none !important;
   }
 }
+
+input.pin {
+  letter-spacing: 0.55em;
+  font-weight: 900;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+form.glass {
+  min-width: 0;
+  max-width: 100%;
+}
+form.glass input {
+  width: 0;
+}
+form.glass span button {
+  flex-shrink: 0;
+}
