@@ -19,7 +19,7 @@ const id=createHash("sha256").update(b.token).digest("hex"),action=b.action
 const local=!url&&!key&&!process.env.VERCEL&&process.env.NODE_ENV==="development"
 if(!local&&(!url||!key))return Response.json({offline:true})
 for(let retry=0;retry<8;retry++){
-const row=local?{data:structuredClone(memory)}:await db()
+const row=local?{data:structuredClone(memory)}:await db().catch(()=>null);if(!row)return Response.json({offline:true})
 const data:Data=row.data,{users,rooms}=data,now=Date.now(),people=Object.values(users)
 const name=String(b.name||"").trim(),available=!people.some(u=>u.id!==id&&u.name.toLowerCase()===name.toLowerCase())
 if(action==="check")return Response.json({available})
@@ -60,7 +60,7 @@ if(now-me.sent<1000)throw Error("Attends une seconde")
 me.sent=now;room.messages=[...room.messages,{id,name:me.name,text,at:now}].slice(-50)}}
 me.invites=me.invites.filter(c=>rooms[c]&&!rooms[c].started&&!rooms[c].ids.includes(id))
 if(local)memory=data
-else if(!await db(row.version,data))continue
+else {const saved=await db(row.version,data).catch(()=>null);if(saved===null)return Response.json({offline:true});if(!saved)continue}
 return Response.json({id,results:data.results||[],people:Object.values(users).map(({id,name,look,last})=>({id,name,look,online:now-last<30000})),friends:me.friends,invites:me.invites,room,queue:me.queue})}
 throw Error("Réessaie dans un instant")
 }catch(e){return Response.json({error:e instanceof Error?e.message:"Erreur de connexion"},{status:400})}}
