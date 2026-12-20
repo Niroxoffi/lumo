@@ -630,3 +630,10 @@ main.access .entry [role=status] {
   }
 }
 body:has(main.access) .audio { display: none; }
+@media (max-width: 699px) {
+  main.access { align-items: start; }
+  main.access section { --card-height: 100dvh; }
+  main.access .entry .wordmark {
+    top: max(8%, calc(env(safe-area-inset-top) + 8px));
+  }
+}

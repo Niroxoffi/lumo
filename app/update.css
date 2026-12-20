@@ -1,0 +1,17 @@
+.update-notice {
+  position: fixed;
+  z-index: 100;
+  top: max(14px, calc(env(safe-area-inset-top) + 8px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(390px, calc(100% - 24px));
+  border-radius: 22px;
+  padding: 18px;
+  color: #101528;
+  background: white;
+  box-shadow: 0 8px 36px #152b6340;
+  text-align: center;
+}
+.update-notice div { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+.update-notice button { padding: 10px 14px; min-height: 44px; border-radius: 24px; cursor: pointer; }
+.update-notice button:last-child { background: #1049ed; color: white; }
