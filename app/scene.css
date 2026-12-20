@@ -647,3 +647,11 @@ main.access .entry .forgot {
 main.access .entry .recovery h1 { font-size: clamp(26px, 3.6svh, 33px); }
 main.access .recovery p { margin-bottom: 16px; }
 main.access .recovery a { font-size: 16px; }
+main.access .entry [role=alert] {
+  margin-top: 16px;
+  padding: 10px 14px;
+  background: #fff0ef;
+  color: #962e2b;
+  border-radius: 14px;
+  font-size: 15px;
+}

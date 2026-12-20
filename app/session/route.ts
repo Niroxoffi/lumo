@@ -6,7 +6,7 @@ export async function POST(request: Request) {
     request.headers.get("x-lumo") !== "login"
   )
     return new Response(null, { status: 403 });
-  return Response.json({
-    message: await authenticate(await request.formData()),
-  });
+  const result = await authenticate(await request.formData());
+  if (typeof result !== "string") return Response.json(result);
+  return Response.json({ message: result, authenticated: result === "" });
 }

@@ -37,6 +37,16 @@ export async function logout() {
 export async function authenticate(form: FormData) {
   const mode = form.get("mode");
   const db = await client();
+  if (mode === "resend") {
+    const email = z.string().trim().email().max(254).safeParse(form.get("email"));
+    if (!email.success || email.data.toLowerCase().endsWith("@pin.lumo.invalid"))
+      return "Vérifie ton adresse e-mail.";
+    if (!db || local) return "Envoi indisponible.";
+    const { error } = await db.auth.resend({ type: "signup", email: email.data });
+    if (error?.status === 429) return "Trop de demandes. Patiente quelques minutes avant de réessayer.";
+    if (error) return "Renvoi impossible. Vérifie ton adresse ou réessaie plus tard.";
+    return { confirmation: true };
+  }
   if (mode === "email" || mode === "register") {
     const result = z
       .object({
@@ -66,17 +76,22 @@ export async function authenticate(form: FormData) {
       if (!db) return "Service indisponible.";
       if (signup) {
         // Refuse to create auto-confirmed email accounts if the provider is misconfigured.
-        const settings = await fetch(url + "/auth/v1/settings", {
+        const settings = await fetch(new URL("/auth/v1/settings", url), {
+          signal: AbortSignal.timeout(6000),
           headers: { apikey: key! },
           cache: "no-store",
         }).then(r => r.ok ? r.json() : null).catch(() => null);
         if (settings?.mailer_autoconfirm !== false)
-          return "Vérification par e-mail indisponible. Réessaie plus tard.";
+          return "Vérification par e-mail indisponible. Aucun compte créé. Réessaie plus tard.";
         const { data, error } = await db.auth.signUp({
           email,
           password,
           options: { data: { username } },
         });
+        if (error?.status === 429)
+          return "Trop de demandes. Patiente quelques minutes avant de réessayer.";
+        if (error?.code === "email_address_not_authorized" || error?.code === "unexpected_failure")
+          return "Le service n’a pas pu envoyer la confirmation. Réessaie plus tard.";
         if (error)
           return error.code === "weak_password"
             ? "Choisis un mot de passe plus fort."
@@ -85,13 +100,11 @@ export async function authenticate(form: FormData) {
           await db.auth.signOut({ scope: "local" });
           return "Vérification par e-mail indisponible. Réessaie plus tard.";
         }
-        return "Consulte tes e-mails pour confirmer ton compte, puis connecte-toi. Si tu as déjà un compte, utilise Mot de passe oublié.";
+        return { confirmation: true };
       } else {
         const { data, error } = await db.auth.signInWithPassword({ email, password });
-        if (error)
-          return error.code === "email_not_confirmed"
-            ? "Confirme ton adresse e-mail."
-            : "E-mail ou mot de passe incorrect.";
+        if (error?.code === "email_not_confirmed") return { confirmation: true };
+        if (error) return "E-mail ou mot de passe incorrect.";
         if (!data.user?.email_confirmed_at) {
           await db.auth.signOut({ scope: "local" });
           return "Confirme ton adresse e-mail.";
