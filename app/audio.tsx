@@ -140,7 +140,7 @@ export default function AudioControls() {
     audio.current?.update(next);
     try {
       localStorage.setItem("lumo-audio", JSON.stringify(next));
-    } catch {}
+    } catch { /* Le son reste facultatif si le navigateur bloque le stockage. */ }
   }
   useEffect(() => {
     try {
@@ -155,7 +155,7 @@ export default function AudioControls() {
         prefs.current = data;
         set(data);
       }
-    } catch {}
+    } catch { /* Le son reste facultatif si le navigateur bloque le stockage. */ }
     function activate(e: Event) {
       if (!e.isTrusted || !window.AudioContext) return;
       if (!audio.current) {

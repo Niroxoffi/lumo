@@ -1,0 +1,157 @@
+{
+  "genre": [
+    "Homme",
+    "Femme",
+    "Neutre"
+  ],
+  "silhouette": [
+    "Fine",
+    "Classique",
+    "Athlétique"
+  ],
+  "peau": [
+    "#ffe1c6",
+    "#ffc49f",
+    "#f6aa78",
+    "#ef915a",
+    "#cd7241",
+    "#a25230",
+    "#713a28",
+    "#49252a"
+  ],
+  "visage": [
+    "Ovale",
+    "Rond",
+    "Cœur"
+  ],
+  "yeux": [
+    "Amande",
+    "Rond",
+    "En amande",
+    "Étroit",
+    "Grand",
+    "Allongé",
+    "Remontant",
+    "Monolid"
+  ],
+  "iris": [
+    "#693518",
+    "#b26d26",
+    "#599225",
+    "#167be7",
+    "#00b7c8",
+    "#878295",
+    "#6729bf",
+    "#be41ce"
+  ],
+  "sourcils": [
+    "Épais",
+    "Fins",
+    "Arqués"
+  ],
+  "sourire": [
+    "Rieur",
+    "Discret",
+    "Radieux"
+  ],
+  "joues": [
+    "Rosées",
+    "Naturelles"
+  ],
+  "rousseurs": [
+    "Avec",
+    "Sans"
+  ],
+  "coiffure": [
+    "Buzz (très court)",
+    "Ondulations",
+    "Dégradé (fade)",
+    "Rideaux (curtains)",
+    "Boucles décoiffées",
+    "Dreadlocks (locs)",
+    "Slicked-back",
+    "Afro",
+    "Chignon (man bun)",
+    "Tresses (cornrows)",
+    "Mulet",
+    "Quiff (banane)",
+    "Crête texturée",
+    "Boucles longues",
+    "Tresses longues",
+    "Cheveux mi-longs",
+    "Pixie (très court)",
+    "Longues ondulées",
+    "Frange droite",
+    "Boucles serrées",
+    "Tresses (box braids)",
+    "Double chignons",
+    "Queue de cheval",
+    "Bob (carré)",
+    "Cheveux lisses longs",
+    "Chignon tressé",
+    "Rose pastel",
+    "Rousse ondulée",
+    "Platine ondulée",
+    "Coiffure afro",
+    "Tresses épi",
+    "Demi-queue tressée"
+  ],
+  "cheveux": [
+    "#54281c",
+    "#995535",
+    "#eeb05b",
+    "#c44117",
+    "#221924",
+    "#ff88b4",
+    "#ffe1bb",
+    "#8247db"
+  ],
+  "haut": [
+    "Pull lilas",
+    "Sweat crème",
+    "Varsity",
+    "Techwear",
+    "Blazer",
+    "Maillot",
+    "Fleurs",
+    "Col roulé",
+    "Sport",
+    "Sweat blanc"
+  ],
+  "bas": [
+    "Jean",
+    "Cargo",
+    "Cargo crème",
+    "Techwear",
+    "Pantalon",
+    "Short sport",
+    "Short",
+    "Pantalon noir",
+    "Legging",
+    "Jogging"
+  ],
+  "chaussures": [
+    "Lavande",
+    "Noires",
+    "Violettes",
+    "Bottes",
+    "Escarpins",
+    "Sport",
+    "Sandales",
+    "Crème",
+    "Running",
+    "Blanches"
+  ],
+  "accessoires": [
+    "Lunettes",
+    "Lunettes de soleil",
+    "Bonnet",
+    "Casquette",
+    "Casque audio",
+    "Créoles",
+    "Collier",
+    "Sac",
+    "Montre",
+    "Bob"
+  ]
+}

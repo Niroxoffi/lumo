@@ -1,0 +1,1 @@
+import parser from '@typescript-eslint/parser';export default [{files:['app/**/*.ts','app/**/*.tsx'],languageOptions:{parser},rules:{'no-duplicate-case':'error','no-dupe-keys':'error','no-unreachable':'error','no-constant-condition':'error','no-debugger':'error','no-empty':'error'}}]

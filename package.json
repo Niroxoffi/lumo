@@ -6,7 +6,11 @@
     "test": "tsc --noEmit",
     "dev": "next dev -H 127.0.0.1",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "lint": "eslint app",
+    "typecheck": "tsc --noEmit",
+    "test:local": "node scripts/e2e.cjs",
+    "verify": "npm run lint && npm run typecheck && npm run test:local && npm run build"
   },
   "repository": {
     "type": "git",
@@ -31,6 +35,8 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@typescript-eslint/parser": "^8.76.0",
+    "eslint": "^10.17.0",
     "playwright": "^1.66.1",
     "postcss": "^8.5.35",
     "prettier": "^3.10.3",

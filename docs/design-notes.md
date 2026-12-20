@@ -1,0 +1,6 @@
+# Relevé unique des planches 01, 02, 05 et 06
+05, 1224 × 833. Échantillons sRGB aux coordonnées x,y : bouton (85,745) #0347e8, surface (155,110) #f8f8f9, lavande (20,250) #d1c5f6, onglets (250,411) #e8e9f1, tapis (660,330) #03657e, navigation (850,760) #fbfcfe.
+Mesures en pixels de la planche, styles estimés. Écran 292 × 718, rayon 28, ombre 0 7px 18px #13153024. Nunito 900 proche des titres 22, texte 15, interligne 1.2. Accueil x610, en-tête 82, portrait 50 et état 11. Billard 282 × 185 rayon 19, titre 32, bouton 93 × 35. Grille 135 × 103, intervalles 6, rayon 14. Pilule 269 × 48 à 18 du bas. 06 ajoute 6 cartes 248 × 151.
+Salon x911, plateau 284 × 286, duo 82 chevauchant de 30, participants 52, bulles rayon 18, CTA 272 × 48. Profil portrait 136 cerclé blanc, fond lavande, statistiques en trois colonnes, trophées puis amis.
+Studio portrait 280 × 252 puis onglets 38, pastilles 35, choix 86 × 98. 01 deux rangées de huit par genre, 8 iris et teints. 02 dix looks, hauts, pantalons et chaussures puis dix accessoires.
+Visage trois quarts légèrement incliné, yeux brillants larges chacun de 22 % du visage, sourcils épais arqués, nez court, joues rondes roses et rousseurs, sourire blanc large de 45 %. Volume cartoon 3D doux, lumière chaude en haut à gauche, mèches avec reflets en ruban, ombres de contact sous frange, menton et col.

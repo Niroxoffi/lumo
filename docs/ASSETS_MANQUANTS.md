@@ -1,0 +1,2 @@
+# Finitions optionnelles
+Pour reproduire les mèches et plis exacts des planches, fournir hair-00…31-front/back (2048 × 2048), top-00…09, bottom-00…09, shoes-00…09 (2048 × 4216), WebP transparent, alignés sur le SVG 256 × 527. Pour la 4K native, couvertures 3840 × 2160 sans interface, fond opaque. Les planches sont de résolution inférieure.

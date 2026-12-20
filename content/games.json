@@ -1,0 +1,344 @@
+[
+  {
+    "id": "billard",
+    "nom": "Billard",
+    "image": "/games/billard",
+    "statut": "Bientôt",
+    "tagline": "8-ball · La noire en dernier",
+    "min": 2,
+    "max": 2,
+    "duree": 10,
+    "difficulte": "Intermédiaire",
+    "categorie": "Adresse",
+    "regles": {
+      "etapes": [
+        "Après la casse, la table reste ouverte. Annonce et empoche légalement une pleine (1–7) ou rayée (9–15) pour fixer les groupes.",
+        "Rejoue après une bille de ton groupe empochée légalement. Vide ton groupe puis annonce la poche de la 8."
+      ],
+      "gain": "Empoche la 8 dans la poche annoncée.",
+      "fautes": "Blanche empochée, mauvais premier contact, aucune bille touchée ou aucune bande sans empochage donnent bille en main. Hors casse, 8 prématurée, dans la mauvaise poche ou empochée avec faute = défaite.",
+      "details": "À la casse, empoche une bille ou envoie quatre billes à la bande. Sur casse régulière avec la 8, replace-la ou recommence."
+    },
+    "controles": [
+      "Viser",
+      "Régler la puissance",
+      "Tirer"
+    ]
+  },
+  {
+    "id": "bowling",
+    "nom": "Bowling",
+    "image": "/games/bowling",
+    "statut": "Bientôt",
+    "tagline": "Dix frames pour un score parfait",
+    "min": 1,
+    "max": 4,
+    "duree": 15,
+    "difficulte": "Facile",
+    "categorie": "Sport",
+    "regles": {
+      "etapes": [
+        "Fais tomber dix quilles en deux lancers par frame.",
+        "Strike en un lancer, 10 plus les deux lancers suivants. Spare en deux, 10 plus le lancer suivant."
+      ],
+      "gain": "Obtiens le total le plus élevé, jusqu’à 300.",
+      "fautes": "Un lancer dans la rigole ou une faute de ligne vaut zéro.",
+      "details": "Dixième frame, deux bonus après un strike ou un après un spare."
+    },
+    "controles": [
+      "Déplacer la boule",
+      "Régler l’angle",
+      "Lancer"
+    ]
+  },
+  {
+    "id": "mini-golf",
+    "nom": "Mini-golf",
+    "image": "/games/mini-golf",
+    "statut": "Bientôt",
+    "tagline": "Neuf trous à maîtriser",
+    "min": 1,
+    "max": 4,
+    "duree": 15,
+    "difficulte": "Facile",
+    "categorie": "Sport",
+    "regles": {
+      "etapes": [
+        "Vise le trou et dose la frappe.",
+        "Compare tes coups au par de chaque trou."
+      ],
+      "gain": "Termine les neuf trous avec le moins de coups.",
+      "fautes": "Hors limites, repars du départ avec un coup de pénalité.",
+      "details": "Format Lumo limité à six coups comptabilisés par trou, puis passe au suivant."
+    },
+    "controles": [
+      "Direction",
+      "Puissance",
+      "Frapper"
+    ]
+  },
+  {
+    "id": "echecs",
+    "nom": "Échecs",
+    "image": "/games/echecs",
+    "statut": "Bientôt",
+    "tagline": "Protège ton roi",
+    "min": 2,
+    "max": 2,
+    "duree": 20,
+    "difficulte": "Avancé",
+    "categorie": "Plateau",
+    "regles": {
+      "etapes": [
+        "Les blancs commencent. Choisis une pièce et une case légale bleue.",
+        "Roi une case, dame en ligne ou diagonale, tour en ligne, fou en diagonale, cavalier en L. Le pion avance et capture en diagonale."
+      ],
+      "gain": "Mets le roi adverse en échec sans défense légale.",
+      "fautes": "Interdit de laisser ton roi en échec. Pat ou position morte donnent nulle.",
+      "details": "Pion deux cases possibles au départ, prise en passant immédiatement après un double pas, promotion en dernière rangée. Roque si roi et tour jamais déplacés, trajet libre et roi hors échec sans traverser ni atteindre une case attaquée. Nulle par accord ou réclamation à la troisième occurrence ou après 50 coups chacun sans prise ni mouvement de pion. Automatique à cinq occurrences ou 75 coups chacun, sauf mat final."
+    },
+    "controles": [
+      "Choisir la pièce",
+      "Choisir la case",
+      "Valider",
+      "Annuler avant validation"
+    ]
+  },
+  {
+    "id": "karting",
+    "nom": "Karting",
+    "image": "/games/karting",
+    "statut": "Bientôt",
+    "tagline": "Trois tours à pleine vitesse",
+    "min": 2,
+    "max": 8,
+    "duree": 5,
+    "difficulte": "Intermédiaire",
+    "categorie": "Course",
+    "regles": {
+      "etapes": [
+        "Franchis les contrôles dans l’ordre.",
+        "Dérape pour charger le N₂O et accélère en sortie de virage."
+      ],
+      "gain": "Termine les trois tours en tête.",
+      "fautes": "Le hors-piste ralentit le kart.",
+      "details": "Un contrôle manqué doit être repassé avant de valider le tour."
+    },
+    "controles": [
+      "Gauche ou droite",
+      "Accélérer",
+      "Freiner",
+      "N₂O"
+    ]
+  },
+  {
+    "id": "tennis",
+    "nom": "Tennis",
+    "image": "/games/tennis",
+    "statut": "Bientôt",
+    "tagline": "Un set décisif",
+    "min": 2,
+    "max": 2,
+    "duree": 10,
+    "difficulte": "Intermédiaire",
+    "categorie": "Sport",
+    "regles": {
+      "etapes": [
+        "Sers en diagonale, avec deux essais. Renvoie avant le second rebond.",
+        "Points 15, 30, 40 puis jeu. À égalité après 40, prends deux points d’avance."
+      ],
+      "gain": "Six jeux avec deux d’écart ou jeu décisif à 6 partout.",
+      "fautes": "Double faute, balle dehors ou qui ne franchit pas le filet donnent le point adverse.",
+      "details": "Jeu décisif à sept points avec deux d’écart. Un service qui touche le filet et tombe dans le bon carré se rejoue."
+    },
+    "controles": [
+      "Déplacer",
+      "Frapper au bon moment"
+    ]
+  },
+  {
+    "id": "poker",
+    "nom": "Poker",
+    "image": "/games/poker",
+    "statut": "Bientôt",
+    "tagline": "Texas Hold’em · Maîtrise les mises",
+    "min": 2,
+    "max": 6,
+    "duree": 15,
+    "difficulte": "Avancé",
+    "categorie": "Cartes",
+    "regles": {
+      "etapes": [
+        "Deux cartes privées par joueur. Les blindes tournent. Mise avant le flop puis après le flop (3 cartes), le turn et la river.",
+        "Combine cinq cartes parmi les sept disponibles à l’abattage."
+      ],
+      "gain": "Gagne avec la meilleure main ou si tous les autres se couchent.",
+      "fautes": "Se coucher abandonne les mises. Un tapis ne donne droit qu’aux pots auxquels tu contribues.",
+      "details": "Ordre décroissant : quinte flush royale, quinte flush, carré, full, couleur, quinte, brelan, double paire, paire, carte haute. Les mains égales partagent le pot."
+    },
+    "controles": [
+      "Se coucher",
+      "Suivre ou parole",
+      "Relancer",
+      "All-in"
+    ]
+  },
+  {
+    "id": "rallye",
+    "nom": "Rallye",
+    "image": "/games/rallye",
+    "statut": "Bientôt",
+    "tagline": "Bats le chrono",
+    "min": 1,
+    "max": 4,
+    "duree": 5,
+    "difficulte": "Facile",
+    "categorie": "Course",
+    "regles": {
+      "etapes": [
+        "Pars sur une spéciale chronométrée.",
+        "Passe chaque contrôle dans l’ordre."
+      ],
+      "gain": "Réalise le temps le plus court.",
+      "fautes": "Chocs et sorties de route font perdre du temps.",
+      "details": "Reviens au contrôle oublié pour valider la spéciale."
+    },
+    "controles": [
+      "Direction",
+      "Accélérer",
+      "Freiner"
+    ]
+  },
+  {
+    "id": "basket",
+    "nom": "Basket",
+    "image": "/games/basket",
+    "statut": "Bientôt",
+    "tagline": "Cinq lancers francs",
+    "min": 2,
+    "max": 2,
+    "duree": 5,
+    "difficulte": "Facile",
+    "categorie": "Sport",
+    "regles": {
+      "etapes": [
+        "Tire à tour de rôle, cinq tentatives chacun.",
+        "Relâche au bon niveau de puissance. Chaque panier vaut un point."
+      ],
+      "gain": "Marque le plus de paniers.",
+      "fautes": "Un tir manqué consomme une tentative.",
+      "details": "À égalité, jouez une tentative chacun jusqu’au départage."
+    },
+    "controles": [
+      "Viser",
+      "Relâcher"
+    ]
+  },
+  {
+    "id": "bataille",
+    "nom": "Bataille navale",
+    "image": "/games/bataille",
+    "statut": "Bientôt",
+    "tagline": "Retrouve la flotte cachée",
+    "min": 2,
+    "max": 2,
+    "duree": 10,
+    "difficulte": "Intermédiaire",
+    "categorie": "Plateau",
+    "regles": {
+      "etapes": [
+        "Place secrètement cinq navires de 5, 4, 3, 3 et 2 cases sur une grille 10 × 10.",
+        "Tire à tour de rôle. Le résultat indique manqué, touché ou coulé."
+      ],
+      "gain": "Coule toute la flotte adverse en premier.",
+      "fautes": "Ni chevauchement ni sortie de grille, aucun tir répété.",
+      "details": "Place chaque navire horizontalement ou verticalement. Toutes les cases touchées coulent le navire."
+    },
+    "controles": [
+      "Placer",
+      "Pivoter",
+      "Viser",
+      "Tirer ici"
+    ]
+  },
+  {
+    "id": "flechettes",
+    "nom": "Fléchettes",
+    "image": "/games/flechettes",
+    "statut": "Bientôt",
+    "tagline": "501 · Termine en double",
+    "min": 2,
+    "max": 2,
+    "duree": 10,
+    "difficulte": "Intermédiaire",
+    "categorie": "Adresse",
+    "regles": {
+      "etapes": [
+        "Pars de 501 et lance jusqu’à trois fléchettes par tour.",
+        "Soustrais la valeur simple, double ou triple. Centre extérieur 25 et intérieur 50."
+      ],
+      "gain": "Atteins zéro exactement sur un double, centre intérieur compris.",
+      "fautes": "Sous zéro, à un ou à zéro sans double, le tour entier est annulé.",
+      "details": "Après un dépassement, rends la main avec ton score de début de tour."
+    },
+    "controles": [
+      "Viser",
+      "Ajuster",
+      "Lancer"
+    ]
+  },
+  {
+    "id": "foot",
+    "nom": "Foot",
+    "image": "/games/foot",
+    "statut": "Bientôt",
+    "tagline": "Le duel des tirs au but",
+    "min": 2,
+    "max": 2,
+    "duree": 5,
+    "difficulte": "Facile",
+    "categorie": "Sport",
+    "regles": {
+      "etapes": [
+        "Alterne tireur et gardien pour cinq tirs chacun.",
+        "Choisis direction et puissance ou plonge pour arrêter le ballon."
+      ],
+      "gain": "Marque plus de buts que ton rival.",
+      "fautes": "Un tir arrêté ou hors cadre est perdu.",
+      "details": "Arrêt si le retard ne peut plus être comblé. À égalité, une tentative chacun jusqu’à départage."
+    },
+    "controles": [
+      "Direction",
+      "Puissance",
+      "Tirer"
+    ]
+  },
+  {
+    "id": "dominos",
+    "nom": "Dominos",
+    "image": "/games/dominos",
+    "statut": "Bientôt",
+    "tagline": "Double-six · Construis la chaîne",
+    "min": 2,
+    "max": 4,
+    "duree": 10,
+    "difficulte": "Facile",
+    "categorie": "Plateau",
+    "regles": {
+      "etapes": [
+        "Distribue sept pièces par joueur parmi les 28. Le reste forme la pioche.",
+        "Pose une pièce dont un côté correspond à une extrémité libre."
+      ],
+      "gain": "Vide ta main et marque les points restants des adversaires.",
+      "fautes": "Sans coup légal, pioche jusqu’à pouvoir poser ou passe si la pioche est vide.",
+      "details": "À quatre il ne reste aucune pioche. Si tous sont bloqués, le plus faible total en main gagne, égalité possible."
+    },
+    "controles": [
+      "Choisir",
+      "Extrémité",
+      "Piocher",
+      "Passer",
+      "Jouer"
+    ]
+  }
+]
