@@ -1,7 +1,12 @@
 project_id = "lumo"
 
 [auth]
+enable_signup = true
 site_url = "https://lumo-theta-one.vercel.app"
+
+[auth.email]
+enable_signup = true
+enable_confirmations = false
 
 [auth.email.template.confirmation]
 subject = "Lumo — Confirme ton adresse e-mail"

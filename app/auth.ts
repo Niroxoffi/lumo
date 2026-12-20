@@ -26,7 +26,7 @@ export async function identity() {
   const db = await client(false);
   if (!db) return null;
   const { data } = await db.auth.getUser();
-  return data.user?.email_confirmed_at ? data.user.email ?? null : null;
+  return data.user?.email ?? null;
 }
 export async function logout() {
   const db = await client();
@@ -75,18 +75,10 @@ export async function authenticate(form: FormData) {
     } else {
       if (!db) return "Service indisponible.";
       if (signup) {
-        // Refuse to create auto-confirmed email accounts if the provider is misconfigured.
-        const settings = await fetch(new URL("/auth/v1/settings", url), {
-          signal: AbortSignal.timeout(6000),
-          headers: { apikey: key! },
-          cache: "no-store",
-        }).then(r => r.ok ? r.json() : null).catch(() => null);
-        if (settings?.mailer_autoconfirm !== false)
-          return "Vérification par e-mail indisponible. Aucun compte créé. Réessaie plus tard.";
         const { data, error } = await db.auth.signUp({
           email,
           password,
-          options: { data: { username }, emailRedirectTo: "https://lumo-theta-one.vercel.app/?verify=1" },
+          options: { data: { username } },
         });
         if (error) {
           // Keep email addresses, passwords and raw provider messages out of logs.
@@ -122,19 +114,13 @@ export async function authenticate(form: FormData) {
             ? code : String(error.status || "réseau");
           return "Le service d’inscription a refusé la demande (réf. " + ref + ").";
         }
-        if (data.session) {
-          await db.auth.signOut({ scope: "local" });
-          return "Vérification par e-mail indisponible. Réessaie plus tard.";
-        }
-        return { confirmation: true };
+        if (data.session) return "";
+        return "Le compte est créé. La confirmation e-mail est encore active dans Supabase.";
       } else {
         const { data, error } = await db.auth.signInWithPassword({ email, password });
-        if (error?.code === "email_not_confirmed") return { confirmation: true };
+        if (error?.code === "email_not_confirmed") return "La confirmation e-mail est encore active dans Supabase.";
         if (error) return "E-mail ou mot de passe incorrect.";
-        if (!data.user?.email_confirmed_at) {
-          await db.auth.signOut({ scope: "local" });
-          return "Confirme ton adresse e-mail.";
-        }
+
       }
     }
   } else {
@@ -172,7 +158,7 @@ export async function social(op: string, arg = "", extra = "") {
     const db = await client();
     if (!db) return null;
     const user = await db.auth.getUser();
-    if (!user.data.user?.email_confirmed_at) return null;
+
     const { data, error } = await db.rpc("social", { op, arg, extra });
     if (error) throw error;
     return data;
