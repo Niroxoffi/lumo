@@ -88,14 +88,40 @@ export async function authenticate(form: FormData) {
           password,
           options: { data: { username } },
         });
-        if (error?.status === 429)
-          return "Trop de demandes. Patiente quelques minutes avant de réessayer.";
-        if (error?.code === "email_address_not_authorized" || error?.code === "unexpected_failure")
-          return "Le service n’a pas pu envoyer la confirmation. Réessaie plus tard.";
-        if (error)
-          return error.code === "weak_password"
-            ? "Choisis un mot de passe plus fort."
-            : "Inscription impossible. Vérifie le pseudo et l’adresse ou réessaie plus tard.";
+        if (error) {
+          // Keep email addresses, passwords and raw provider messages out of logs.
+          const code = error.code || "unknown";
+          console.warn("Lumo signup", { code, status: error.status });
+          if (error.status === 429 || code === "over_email_send_rate_limit")
+            return "Trop de demandes. Patiente quelques minutes avant de réessayer.";
+          switch (code) {
+            case "email_address_invalid":
+            case "validation_failed":
+              return "Adresse refusée. Vérifie son orthographe et utilise une adresse e-mail valide.";
+            case "email_address_not_authorized":
+              return "Le service d’envoi de Lumo ne peut pas écrire à cette adresse. La configuration des e-mails doit être vérifiée.";
+            case "signup_disabled":
+            case "email_provider_disabled":
+              return "Les inscriptions par e-mail sont désactivées sur Lumo.";
+            case "weak_password":
+              return "Choisis un mot de passe plus fort avec des lettres, des chiffres et un symbole.";
+            case "email_exists":
+            case "user_already_exists":
+            case "identity_already_exists":
+              return "Essaie de te connecter ou utilise « Mot de passe oublié ? » pour retrouver ton compte.";
+            case "captcha_failed":
+              return "La vérification anti-robot a échoué. Contacte l’équipe Lumo.";
+            case "request_timeout":
+              return "Le service d’inscription ne répond pas. Réessaie dans un instant.";
+          }
+          if (/database error saving new user|duplicate key/i.test(error.message))
+            return "Lumo n’a pas pu créer ton profil. Essaie un autre pseudo. Les majuscules ne distinguent pas deux pseudos.";
+          if (/sending confirmation|sending email|smtp/i.test(error.message))
+            return "Lumo n’a pas pu envoyer la confirmation. Le service d’envoi doit être vérifié.";
+          const ref = /^[a-z_]{2,48}$/.test(code) && code !== "unknown"
+            ? code : String(error.status || "réseau");
+          return "Le service d’inscription a refusé la demande (réf. " + ref + ").";
+        }
         if (data.session) {
           await db.auth.signOut({ scope: "local" });
           return "Vérification par e-mail indisponible. Réessaie plus tard.";

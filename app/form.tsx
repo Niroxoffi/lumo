@@ -177,7 +177,12 @@ export default function Form({ pin, recovery, code }: { pin: boolean; recovery: 
               </span>
             </div>
             {!signup && !pin && <a className="forgot" href="/?reset=1">Mot de passe oublié ?</a>}
-            {message && <div role="alert">{message}</div>}
+            {message && <div role="alert">
+              {message}
+              {signup && message.includes("Mot de passe oublié") && (
+                <a href="/?reset=1">Mot de passe oublié ?</a>
+              )}
+            </div>}
             <button className="primary" disabled={busy || success}>
               {busy ? (
                 signup ? "Inscription en cours…" : "Connexion en cours…"
