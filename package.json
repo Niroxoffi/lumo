@@ -20,16 +20,12 @@
   },
   "homepage": "https://github.com/Niroxoffi/lumo#readme",
   "dependencies": {
-    "@electric-sql/pglite": "^0.6.3",
     "@fontsource-variable/nunito": "^5.3.1",
-    "@supabase/ssr": "^0.12.7",
-    "@supabase/supabase-js": "^2.120.1",
     "framer-motion": "^15.0.3",
     "lucide-react": "^1.94.0",
     "next": "^16.5.3",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "zod": "^4.6.7"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",

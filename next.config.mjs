@@ -1,4 +1,1 @@
-export default {
-  devIndicators: false,
-  serverExternalPackages: ["@electric-sql/pglite"],
-};
+export default { devIndicators: false };
