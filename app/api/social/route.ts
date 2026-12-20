@@ -1,8 +1,7 @@
 import {createHash,randomInt} from "node:crypto"
-import type {Person} from "../../studio"
-import cat from "../../catalog.json"
+import type {Person} from "../../avatar"
 type User=Person&{id:string,last:number,sent:number,invites:string[],friends:string[],queue?:number}
-type Room={code:string,game:number,size:number,ids:string[],blocked:string[],messages:{id:string,name:string,text:string,at:number}[],started:boolean}
+type Room={visible?:boolean,code:string,game:number,size:number,ids:string[],blocked:string[],messages:{id:string,name:string,text:string,at:number}[],started:boolean}
 type Data={results?:{id:string,game:number,score:number,won:boolean,at:number}[],users:Record<string,User>,rooms:Record<string,Room>}
 let memory:Data={users:{},rooms:{}}
 const url=process.env.SUPABASE_URL,key=process.env.SUPABASE_SERVICE_ROLE_KEY
@@ -23,11 +22,22 @@ const row=local?{data:structuredClone(memory)}:await db().catch(()=>null);if(!ro
 const data:Data=row.data,{users,rooms}=data,now=Date.now(),people=Object.values(users)
 const name=String(b.name||"").trim(),available=!people.some(u=>u.id!==id&&u.name.toLowerCase()===name.toLowerCase())
 if(action==="check")return Response.json({available})
-if(action==="save"){
+if(action==="save"||!users[id]){
 if(!available||!/^[_\p{L}0-9]{3,20}$/u.test(name))throw Error("Pseudo indisponible")
-for(const [k,v] of Object.entries(cat)){let x=b.look[k];if(!Number.isInteger(x)||x<0||x>=(k==="accessoires"?1024:v.length))throw Error("Avatar invalide")}
-users[id]={friends:[],invites:[],sent:0,...(users[id]||{}),id,name,look:b.look,last:now}}
-let me=users[id];if(!me)throw Error("Enregistre ton avatar")
+users[id]={friends:[],invites:[],sent:0,...(users[id]||{}),id,name,last:now}}
+let me=users[id]
+if(action==="save"&&b.photoChange){
+if(local){
+const src=b.photoChange.local
+if(src!==null&&(typeof src!=="string"||src.length>1500000||!/^data:image\/webp;base64,[A-Za-z0-9+/=]+$/.test(src)))throw Error("Photo invalide")
+me.photo=src||undefined
+}else{
+const identity=await fetch(url+"/auth/v1/user",{headers:{apikey:key!,Authorization:"Bearer "+b.photoChange.access},cache:"no-store"})
+if(!identity.ok)throw Error("Session photo expirée")
+const owner=(await identity.json()).id
+me.photo=b.photoChange.remove?undefined:url+"/storage/v1/object/public/avatars/"+owner+"/photo.webp?v="+now
+}
+}
 const online=(u:User)=>now-u.last<30000
 for(const room of Object.values(rooms)){room.ids=room.ids.filter(x=>online(users[x]));if(!room.ids.length)delete rooms[room.code]}
 if(!online(me))delete me.queue
@@ -50,7 +60,7 @@ else{
 let code;do{code=Array.from({length:6},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[randomInt(32)]).join("")}while(rooms[code])
 let ids=[id];if(action==="queue"&&rival){ids.unshift(rival.id);delete rival.queue}
 delete me.queue
-room=rooms[code]={code,game:b.game,size:b.size,ids,blocked:[],messages:[],started:ids.length===2}}}
+room=rooms[code]={code,visible:b.visible===true,game:b.game,size:b.size,ids,blocked:[],messages:[],started:ids.length===2}}}
 if(room){
 if(action==="invite"&&target&&!target.invites.includes(room.code))target.invites=[room.code,...target.invites].slice(0,20)
 if(action==="kick"&&room.ids[0]===id&&target&&room.ids.includes(target.id)){room.ids=room.ids.filter(x=>x!==target.id);room.blocked.push(target.id)}
@@ -61,7 +71,8 @@ me.sent=now;room.messages=[...room.messages,{id,name:me.name,text,at:now}].slice
 me.invites=me.invites.filter(c=>rooms[c]&&!rooms[c].started&&!rooms[c].ids.includes(id))
 if(local)memory=data
 else {const saved=await db(row.version,data).catch(()=>null);if(saved===null)return Response.json({offline:true});if(!saved)continue}
-return Response.json({id,results:data.results||[],people:Object.values(users).map(({id,name,look,last})=>({id,name,look,online:now-last<30000})),friends:me.friends,invites:me.invites,room,queue:me.queue})}
+const openRooms=Object.values(rooms).filter(r=>r.visible&&!r.started&&r.ids.length<r.size&&!r.blocked.includes(id)&&!r.ids.includes(id)&&users[r.ids[0]].friends.includes(id)).map(r=>({code:r.code,host:users[r.ids[0]].name,game:r.game}))
+return Response.json({id,openRooms,results:data.results||[],people:Object.values(users).map(({id,name,photo,last})=>({id,name,photo,online:now-last<30000})),friends:me.friends,invites:me.invites,room,queue:me.queue})}
 throw Error("Réessaie dans un instant")
 }catch(e){return Response.json({error:e instanceof Error?e.message:"Erreur de connexion"},{status:400})}}
 

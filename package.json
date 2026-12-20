@@ -24,6 +24,8 @@
   "homepage": "https://github.com/Niroxoffi/lumo#readme",
   "dependencies": {
     "@fontsource-variable/nunito": "^5.3.1",
+    "@jsquash/webp": "^1.5.0",
+    "@supabase/supabase-js": "^2.120.1",
     "framer-motion": "^15.0.3",
     "lucide-react": "^1.94.0",
     "next": "^16.5.3",

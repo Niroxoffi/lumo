@@ -1,0 +1,18 @@
+.lumo .face{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:50%;font-weight:1000;line-height:1;letter-spacing:0;vertical-align:middle;isolation:isolate}
+.face img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.face i{position:absolute;right:1%;bottom:2%;width:21%;height:21%;border:2px solid white;border-radius:50%;background:#00b641;animation:none;filter:none}
+.lumo .editing{text-align:center}.editing canvas{display:block;margin:auto;width:min(78%,300px);border-radius:50%;touch-action:none;cursor:grab;box-shadow:0 6px 24px #151c3c26}.editing canvas:active{cursor:grabbing}
+.editing p{font-size:14px;color:#555972}.editing p[role=alert]{color:#a52a38}
+.editing .photo-actions{display:flex;justify-content:center;gap:8px;margin:18px 0 8px}
+.editing svg{display:inline-block}.editing input[type=range]{padding:0;accent-color:var(--blue)}.lumo .editing .delete{color:#aa2941;background:none;font-size:14px}
+.editing form{text-align:left}.editing form input{margin-top:7px}.editing form button{width:100%}.lumo .profile h1{overflow-wrap:anywhere}
+.lumo input::placeholder{color:#63687c}.lumo p:not(:empty){background:none;padding:0}.lumo .face i{position:absolute}
+
+.lumo .profile{background:linear-gradient(145deg,#deeaff,#eee7ff);border-radius:24px;text-align:center;padding:22px}
+.lumo .profile .face{border:4px solid white;box-shadow:0 6px 21px #101f5621}
+.lumo .user-profile button svg,.lumo .narrow button svg{display:inline-block}
+.lumo .profile button{background:white;border-radius:26px;box-shadow:0 4px 8px #1112380d}
+.lumo .stats{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0 24px;text-align:center;border-radius:20px;border:1px solid #e5e6f4;padding:12px 0;font-size:14px}
+.stats>div+div{border-left:1px solid #e1e2ed}.stats strong{display:block;font-weight:1000;font-size:23px}
+.lumo .user-profile .logout{width:100%;margin-top:24px}.lumo .narrow select{margin:4px}
+.lumo .editing input[hidden]{display:none}

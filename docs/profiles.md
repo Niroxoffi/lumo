@@ -1,0 +1,5 @@
+# Profils
+Initialiser un projet vierge avec docs/social.sql, puis appliquer les migrations de supabase/migrations par ordre de date. Activer les connexions anonymes. Le bucket avatars héberge des photos publiques. Contrôler sa visibilité si ce nom existe déjà.
+Variables serveur SUPABASE_URL et SUPABASE_SERVICE_ROLE_KEY. Côté client NEXT_PUBLIC_SUPABASE_URL (même projet) et NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY. Redéployer après configuration.
+Les comptes restent propres au navigateur. Les sessions anonymes de stockage sont isolées par compte. Sans base, les modifications et l’unicité sont locales. Le mode de développement sans base simule la présence en mémoire.
+[Accès au stockage](https://supabase.com/docs/guides/storage/security/access-control) · [Connexion anonyme](https://supabase.com/docs/reference/javascript/auth-signinanonymously)

@@ -1,0 +1,108 @@
+main.lumo:where(:has(.dashboard)){background:linear-gradient(160deg,#fffcfa,#f8f8fc 55%,#f4f6ff);color:#090911;padding: max(4px,env(safe-area-inset-top)) clamp(11px,3vw,26px) calc(105px + env(safe-area-inset-bottom))}
+.lumo .dashboard{max-width:1600px;animation:none}
+.dashboard button,.lumo .block-heading button,.lumo .empty button,.lumo .share-banner button{font-weight:900;letter-spacing:-.03em}
+.lumo .dashboard button,.lumo .block-heading button,.lumo .empty button{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0;background:transparent;color:inherit;min-height:0;border-radius:12px}
+.lumo .mast{padding:0 2px 0 5px;min-height:44px}
+.lumo-logo{display:flex;align-items:center;gap:4px;font-size:30px;font-weight:945;line-height:1;letter-spacing:-.07em;color:#060609}
+.lumo-logo svg{color:var(--blue);width:29px;height:29px}
+.tools{display:flex;align-items:center;margin-right:-5px}.tools button{width:42px;height:44px;position:relative}.tools svg{width:24px;height:24px;stroke-width:1.75}
+.tools sup{position:absolute;top:3px;right:1px;color:white;background:var(--blue);font:900 11px/16px var(--nunito);min-width:18px;border:1px solid white;border-radius:20px;animation:pop .4s}
+.greeting{display:flex;align-items:center;gap:11px;padding:0 4px;margin:1px 0 7px}
+.lumo .greeting h1{text-align:left;margin:0;font-size:clamp(26px,7.6vw,42px);line-height:1.07;font-weight:945;letter-spacing:-.043em;overflow-wrap:anywhere}
+.lumo .greeting .face{width:clamp(52px,16vw,72px)!important;height:clamp(52px,16vw,72px)!important}
+.home-layout{display:grid;grid-template-columns:100%;gap:12px;align-items:start}
+.home-layout>div{animation:appear .32s backwards}.home-layout>div:nth-child(2){animation-delay:.06s}.home-layout>div:nth-child(3){animation-delay:.12s}.home-layout>div:nth-child(n+4){animation-delay:.18s}
+.lumo .spot{position:relative;touch-action:pan-y;isolation:isolate}
+.lumo .dashboard .hero,.lumo .dashboard .game-card{display:block;position:relative;isolation:isolate;overflow:hidden;color:white;text-align:left;background:#18263f;width:100%;border-radius:clamp(14px,3.8vw,22px);box-shadow:0 4px 10px #22264410}
+.lumo .dashboard .hero{aspect-ratio:2.34;max-height:none;margin:0;border-radius:clamp(20px,5.6vw,34px);box-shadow:0 9px 22px #1327341a}
+.lumo .dashboard picture{display:block;position:absolute;inset:0;z-index:-2}
+.lumo .dashboard picture img{display:block;width:100%;height:100%;object-fit:cover;position:static}
+.dashboard .hero picture{animation:appear .3s}.dashboard .hero img{animation:zoom 18s 1.5s ease-in-out infinite alternate}
+.dashboard .hero:after,.dashboard .game-card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#07091ab5,transparent 52%)}
+.dashboard .hero:after{background:linear-gradient(75deg,#00171daa,transparent 69%)}
+.spot-copy{position:absolute;left:5%;bottom:16%;display:grid;justify-items:start;gap:5px;text-shadow:0 1px 4px #0004}
+.spot-copy strong{font-size:clamp(30px,8.9vw,66px);font-weight:945;letter-spacing:-.055em;line-height:1.07}
+.spot-copy small{border-radius:24px;background:#357873df;border:1px solid #fff3;;padding:3px 11px;font-size:clamp(12px,3.1vw,17px)}
+.spot-copy>span{font-size:clamp(14px,3.2vw,18px);font-weight:750}
+.hero>b{position:absolute;bottom:9%;right:3.2%;display:flex;align-items:center;gap:7px;background:white;color:var(--blue);font-size:clamp(15px,3.7vw,21px);line-height:1;font-weight:945;border-radius:30px;padding:clamp(9px,2vw,14px) clamp(20px,3.8vw,32px)}
+.indicators{position:absolute;display:flex;left:50%;bottom:0;transform:translateX(-50%);align-items:center}
+.lumo .indicators button{width:21px;height:26px;color:white}.indicators button:not(.autoplay):before{content:"";width:6px;height:6px;background:#fff9;border-radius:9px}.indicators button[aria-current]:before{width:16px;background:#fff}
+.lumo .block-heading{display:flex;justify-content:space-between;align-items:center;gap:5px;padding:0 1px 8px;min-height:29px}
+.lumo .block-heading h2{font-size:clamp(20px,5.35vw,27px);font-weight:945;letter-spacing:-.05em;margin:0;line-height:1.16}
+.lumo .block-heading button,.lumo .empty button{color:var(--blue);font-size:clamp(14px,3.5vw,16px);gap:1px;flex-shrink:0;min-height:25px}
+.lumo .game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.lumo .dashboard .game-card{aspect-ratio:1.83;animation:appear .32s backwards}
+.dashboard .game-card strong{position:absolute;left:6%;bottom:9%;font-size:clamp(16px,4.2vw,23px);line-height:1.06;font-weight:945;letter-spacing:-.04em;text-shadow:0 2px 4px #0005}
+.dashboard .game-card>span{position:absolute;top:7px;right:7px;background:#0d162aaa;color:white;border:1px solid #fff4;padding:2px 7px;border-radius:20px;line-height:1.25;font-size:11px;}
+.lumo .rail,.buddies,.filters{display:flex;overflow-x:auto;gap:9px;scroll-snap-type:x mandatory;padding:2px 1px 6px;scrollbar-width:thin}
+.lumo .rail .game-card{flex:0 0 clamp(186px,51%,260px);scroll-snap-align:start}
+.lumo .buddies button{flex-direction:column;flex:0 0 calc(20% - 8px);scroll-snap-align:start;gap:4px}
+.buddies strong{display:block;max-width:66px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px;font-weight:750}
+.buddies .face{width:clamp(48px,15.2vw,66px)!important;height:clamp(48px,15.2vw,66px)!important}
+.lumo .empty,.lumo .panel,.lumo .share-banner,.lumo .shortcuts,.lumo .loading{display:flex;align-items:center;gap:14px;background:white;border-radius:20px;box-shadow:0 4px 19px #1919380a,0 1px 4px #17164b06;padding:12px 15px}
+.lumo .empty strong{display:block;font-size:16px;font-weight:900;letter-spacing:-.03em}
+.illustration{display:grid;place-items:center;flex:none;width:52px;height:52px;background:linear-gradient(145deg,#edeeff,#d6e5ff);border-radius:40% 60% 48% 52%;color:var(--blue);transform:rotate(-6deg)}
+.lumo .panel{display:grid;gap:7px}.lumo .person-row{display:flex;align-items:center;gap:10px;overflow-wrap:anywhere}.person-row strong{flex:1}
+.lumo .dashboard .person-row button{padding:8px 12px;color:white;background:var(--blue)}
+.lumo .loading{height:76px;background:linear-gradient(100deg,#eceefa,#f9f9ff);animation:faint .8s alternate infinite}
+.lumo .shortcuts{justify-content:space-between;align-items:start;gap:3px;padding:12px 4px}
+.lumo .shortcuts button{flex-direction:column;flex:1;font-size:clamp(11px,2.7vw,14px);line-height:1.13;overflow-wrap:anywhere}
+.shortcuts span{display:grid;place-items:center;border-radius:50%;background:#eef3ff;color:var(--blue);width:44px;height:44px;margin-bottom:3px}
+.lumo .awards{grid-template-columns:repeat(4,1fr);text-align:center;font-size:12px;align-items:start;padding:16px 6px;color:#686a77}
+.awards>div>div{margin:0 auto 7px;display:grid;place-items:center;width:52px;height:52px;background:#eeeef2;border-radius:50%;position:relative}
+.awards svg+svg{position:absolute;right:0;bottom:0;background:white;border-radius:50%}.awards .earned>div{background:#ffedc5;color:#ad5e07}
+.lumo .share-banner{background:linear-gradient(110deg,#083fd7,#1854ff);color:white;gap:9px;font-size:18px;letter-spacing:-.035em;padding:19px 14px}
+.lumo .share-banner button{color:var(--blue);background:white;margin-left:auto;padding:10px 12px;border-radius:32px;font-size:14px}
+.lumo .finder>div:first-child{display:flex;align-items:center;gap:8px;background:#ecedf4;border-radius:22px;padding:0 14px}.lumo .finder input{flex:1;background:transparent;padding:0}
+.filters{margin:9px 0 13px}.lumo .filters button{padding:8px 16px;background:white;flex:none}.lumo .filters button[aria-pressed=true]{background:var(--blue);color:white;animation:pop .25s}
+@keyframes faint{from{opacity:.55}to{opacity:1}}
+main.lumo nav{display:flex;position:fixed;left:0;right:0;margin:auto;bottom:max(10px,env(safe-area-inset-bottom));width:min(94%,510px);background:#fffffff8;border:1px solid white;padding:5px 8px;gap:0;z-index:10;box-shadow:0 6px 26px #14142826;border-radius:48px;}
+.lumo nav .lumo-logo{display:none}.lumo nav button{background:transparent;display:flex;align-items:center;justify-content:center;flex-direction:column;flex:1;font-size:12px;line-height:1.1;gap:3px;padding:4px 0;min-height:44px;border-radius:30px}
+.lumo nav [aria-current]{background:#dfebff;color:var(--blue);font-weight:945}
+@media(min-width:740px){
+main.lumo:has(nav){--sidebar:104px;padding:15px 24px 60px calc(var(--sidebar) + 22px)}
+main.lumo nav{margin:0;top:0;bottom:0;left:0;right:auto;flex-direction:column;justify-content:flex-start;background:white;width:var(--sidebar);border-radius:0;gap:13px;padding:20px 10px;box-shadow:1px 0 16px #232b5409}
+.lumo nav .lumo-logo{display:flex;margin:4px auto 24px;font-size:22px}.lumo nav .lumo-logo svg{width:21px}
+.lumo nav button{flex:none;width:100%;padding:12px}
+.lumo .mast .lumo-logo{display:none}.lumo .mast{float:right;margin-top:12px}.greeting{margin-bottom:20px}
+.lumo .game-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.lumo .dashboard .game-card{aspect-ratio:1.48}.dashboard .game-card strong{font-size:clamp(16px,1.52vw,24px)}
+.home-layout{gap:20px}.lumo .shortcuts button{font-size:14px}.lumo .dashboard .hero{aspect-ratio:2.55}.spot-copy{gap:12px}
+.lumo .rail .game-card{flex-basis:220px}.lumo .buddies button{flex:0 0 72px}
+.lumo .block-heading h2{font-size:23px}
+}
+@media(min-width:1050px){
+main.lumo:has(nav){--sidebar:clamp(170px,14vw,220px);padding-top:26px;padding-right:3vw;padding-left:calc(var(--sidebar) + 3vw)}
+main.lumo nav{padding:24px 14px;gap:7px}.lumo nav .lumo-logo{font-size:35px;margin:6px auto 45px}.lumo nav .lumo-logo svg{width:33px;height:33px}
+.lumo nav button{flex-direction:row;gap:13px;justify-content:flex-start;padding:15px 20px;font-size:17px}
+.home-layout{grid-template-columns:minmax(0,1fr) clamp(270px,24vw,370px);grid-template-areas:"spot online" "spot invites" "shortcut ranking" "popular recent" "popular medals" "more more" "share share";column-gap:clamp(22px,2.4vw,36px);row-gap:22px}
+.spot{grid-area:spot;align-self:stretch}.online{grid-area:online}.popular{grid-area:popular}.shortcuts{grid-area:shortcut}.invites{grid-area:invites}.more{grid-area:more}.ranking{grid-area:ranking}.recent{grid-area:recent}.medals{grid-area:medals}.share-banner{grid-area:share}
+.lumo .dashboard .hero{height:100%;min-height:260px;aspect-ratio:2.6}.lumo .block-heading{padding-bottom:13px}.lumo .block-heading h2{font-size:clamp(20px,1.55vw,26px)}.lumo .empty{min-height:95px}
+.lumo .dashboard .game-card{aspect-ratio:1.55}.popular .game-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.lumo .popular .game-card:nth-child(n+5){grid-column:span 2;aspect-ratio:2.6}
+.lumo .shortcuts{padding:14px 6px;min-height:115px;align-items:center}.lumo .shortcuts span{width:52px;height:52px}
+.lumo .rail .game-card{flex:0 0 max(190px,calc((100% - 45px)/6))}
+.lumo .awards{grid-template-columns:repeat(4,minmax(0,1fr))}.awards>div>div{width:46px;height:46px}
+.lumo .share-banner{padding:24px 32px}
+}
+@media(min-width:1380px){.lumo .game-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.lumo .popular .game-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1960px){main.lumo nav{left:calc(50% - 935px);background:transparent;box-shadow:none;border:0}main.lumo:has(nav){padding-left:calc(220px + 3vw)}}
+@media(prefers-reduced-motion:reduce){main.lumo .dashboard .autoplay{display:none}.lumo *{animation:none!important;transition:none!important}}
+.lumo .dashboard .game-card:hover,.lumo .dashboard .hero:hover{transform:translateY(-3px)}
+.lumo .dashboard .game-card:active,.lumo .dashboard .hero:active{transform:scale(.97)}
+.lumo .person-row{margin:8px 0}
+.lumo .narrow input[type=checkbox]{width:24px;min-height:24px;flex:none;accent-color:var(--blue)}
+@media(min-width:740px) and (max-width:1049px){.lumo .popular .game-card:nth-child(n+5){grid-column:span 2;aspect-ratio:2.8}}
+@media(min-width:740px){.lumo .mast{position:relative;z-index:1}.lumo .greeting{margin-right:140px}.lumo .greeting h1{font-size:clamp(27px,3.2vw,42px)}}
+@media(min-width:1050px) and (max-width:1290px){.lumo .popular .game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.lumo .popular .game-card:nth-child(n){grid-column:span 1;aspect-ratio:1.28}.lumo .shortcuts button{font-size:12px}.lumo .block-heading h2{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.lumo button:hover,.lumo button:active{transform:none!important}}
+@media(min-width:740px){main.lumo nav[aria-label]{justify-content:flex-start;gap:12px}}
+@keyframes appear{from{opacity:.82;transform:translateY(7px)}}
+main.shell-wait{min-height:100dvh;background:#fdfbfc;padding:18px 4vw}
+.shell-wait div{max-width:1020px;height:60px;background:#f1f0f4;margin:0 auto 15px;border-radius:28px}
+.shell-wait div+div{height:auto;aspect-ratio:2.34}
+.lumo .game-card{content-visibility:auto}
+.lumo .dashboard .game-card,.lumo .dashboard .hero{transition:transform .18s}
+.lumo .greeting button{border-radius:50%}
+.lumo .dashboard .spot-copy small{background:#215155c9}
+.lumo .dashboard .filters button[aria-pressed=true]{color:white}
+.lumo nav button[aria-current]{background:#dfebff;color:var(--blue)}
