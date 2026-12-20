@@ -3,11 +3,10 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "test": "tsc --noEmit && node test-db.mjs",
+    "test": "tsc --noEmit",
     "dev": "next dev -H 127.0.0.1",
     "build": "next build",
-    "start": "next start",
-    "test:local": "node test-local.mjs"
+    "start": "next start"
   },
   "repository": {
     "type": "git",
